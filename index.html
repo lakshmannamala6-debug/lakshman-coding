@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Lakshman Coding - learn programming languages, web development, coding examples and practice questions.">
+  <title>Lakshman Coding | Learn. Code. Build.</title>
+  <style>
+    :root{--red:#e34b4b;--dark:#20232b;--muted:#687080;--bg:#f4f6f9;--card:#fff}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:#252a34;font:16px/1.6 Arial,Helvetica,sans-serif}
+    a{color:inherit;text-decoration:none}
+    .topbar{background:#171a20;color:#dfe3eb;font-size:13px;padding:8px 5%;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    header{background:#fff;padding:24px 5%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{font-size:29px;font-weight:800;letter-spacing:-1px;color:var(--dark)}
+    .brand span{color:var(--red)}
+    .tagline{color:var(--muted);font-size:13px;margin-top:2px}
+    .header-note{color:var(--muted);font-size:14px}
+    nav{background:var(--red);position:sticky;top:0;z-index:10;box-shadow:0 3px 12px #0001}
+    .nav-inner{max-width:1180px;margin:auto;padding:0 18px;display:flex;align-items:center;gap:4px;overflow-x:auto}
+    nav a{display:block;color:white;padding:14px 13px;font-size:14px;font-weight:700;white-space:nowrap}
+    nav a:hover,nav a:focus{background:#20232b;color:#fff;outline:none}
+    .hero{background:linear-gradient(120deg,#20232b,#343b4b);color:white;padding:62px 20px;text-align:center}
+    .hero h1{font-size:clamp(32px,5vw,50px);line-height:1.12;margin:0 0 14px}
+    .hero p{max-width:680px;margin:0 auto 25px;color:#d6dbe5}
+    .hero .cta{display:inline-block;background:var(--red);color:#fff;padding:12px 22px;border-radius:7px;font-weight:700}
+    .container{max-width:1180px;margin:32px auto;padding:0 18px}
+    .section-title{font-size:25px;margin:0 0 16px;color:var(--dark)}
+    .layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(250px,1fr);gap:24px}
+    .toolbar{display:flex;gap:10px;margin-bottom:18px}
+    .toolbar input{min-width:0;flex:1;padding:12px 14px;border:1px solid #d9dee7;border-radius:7px;font:inherit;background:#fff}
+    .toolbar input:focus{outline:2px solid #f3aaaa;border-color:var(--red)}
+    .categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px;margin-bottom:28px}
+    .category{background:#fff;border:1px solid #e8ebf0;border-radius:9px;padding:16px;text-align:center;font-weight:700;transition:.2s}
+    .category:hover{transform:translateY(-3px);border-color:var(--red);color:var(--red)}
+    .posts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .post,.widget{background:var(--card);border:1px solid #e7eaf0;border-radius:9px;padding:20px;box-shadow:0 3px 12px #20232b08}
+    .post .label{display:inline-block;background:#fff0f0;color:#c93636;padding:4px 9px;border-radius:20px;font-size:12px;font-weight:700}
+    .post h3{margin:12px 0 7px;font-size:19px;line-height:1.3}
+    .post p{color:var(--muted);font-size:14px;margin:0 0 14px}
+    .read{color:var(--red);font-weight:700;font-size:14px}
+    .pdf-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+    .pdf-embed{width:100%;height:650px;border:1px solid #d9dee7;border-radius:7px;margin-top:14px;background:#f4f6f9}
+    .pdf-embed iframe{display:block;width:100%;height:100%;border:0;border-radius:7px}
+    .pdf-actions a{display:inline-block;padding:9px 13px;border-radius:6px;font-weight:700;font-size:14px}
+    .pdf-view{background:var(--red);color:#fff}
+    .pdf-download{background:#20232b;color:#fff}
+    .pdf-actions a:hover{opacity:.88}
+    .pdf-actions a:focus-visible{outline:3px solid #f3aaaa;outline-offset:3px}
+    .widget{margin-bottom:18px}
+    .widget h3{margin:0 0 12px;font-size:19px}
+    .widget ul{padding-left:19px;margin:0;color:var(--muted)}
+    .widget li{margin:7px 0}
+    .notice{background:#fff8e8;border-left:4px solid #e6a93a;padding:12px 14px;border-radius:5px;color:#6e5725;font-size:14px}
+    .empty{display:none;background:#fff;padding:22px;border-radius:8px;color:var(--muted);grid-column:1/-1}
+    footer{background:#20232b;color:#c7ccd5;margin-top:50px;padding:30px 5%;text-align:center}
+    footer strong{color:white}
+    footer p{margin:5px 0}
+    @media(max-width:780px){header{align-items:flex-start;flex-direction:column}.layout{grid-template-columns:1fr}.posts{grid-template-columns:1fr}.hero{padding:48px 18px}.header-note{display:none}}
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <span>Welcome to Lakshman Coding</span>
+    <span>Learn programming step by step</span>
+  </div>
+
+  <header>
+    <div>
+      <a class="brand" href="#">LAKSHMAN<span> CODING</span></a>
+      <div class="tagline">Learn. Code. Build. Share.</div>
+    </div>
+    <div class="header-note">Programming tutorials · Examples · Practice</div>
+  </header>
+
+  <nav aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="#home">Home</a>
+      <a href="#languages">Languages</a>
+      <a href="#tutorials">Tutorials</a>
+      <a href="#practice">Practice</a>
+      <a href="#resources">Resources</a>
+      <a href="#about">About</a>
+    </div>
+  </nav>
+
+  <section class="hero" id="home">
+    <h1>Learn Coding. Build Your Future.</h1>
+    <p>Explore programming languages, understand concepts with simple examples, and improve your coding skills through regular practice.</p>
+    <a class="cta" href="#languages">Explore Languages</a>
+  </section>
+
+  <main class="container">
+    <section id="languages">
+      <h2 class="section-title">Explore Programming Languages</h2>
+      <div class="categories">
+        <a class="category" href="#tutorials" data-filter="Python"><img src="data:image/png;base64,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" alt="Python" width="22" height="22" style="vertical-align:middle"> Python</a>
+        <a class="category" href="#tutorials" data-filter="HTML & CSS">🌐 HTML &amp; CSS</a>
+        <a class="category" href="#tutorials" data-filter="Java">☕ Java</a>
+        <a class="category" href="#tutorials" data-filter="C">💻 C</a>
+        <a class="category" href="#tutorials" data-filter="C++">⚙️ C++</a>
+        <a class="category" href="#tutorials" data-filter="SQL">🗄️ SQL</a>
+        <a class="category" href="#tutorials" data-filter="JavaScript">✨ JavaScript</a>
+        <a class="category" href="#tutorials" data-filter="PHP">🐘 PHP</a>
+        <a class="category" href="#tutorials" data-filter="Data Science">📊 Data Science</a>
+      </div>
+    </section>
+
+    <div class="layout">
+      <section id="tutorials">
+        <h2 class="section-title">Latest Tutorials &amp; Coding Posts</h2>
+        <div class="toolbar">
+          <input id="searchBox" type="search" placeholder="Search tutorials..." aria-label="Search tutorials">
+        </div>
+        <div class="posts" id="postList">
+          <article class="post" data-category="Python">
+            <span class="label">Python</span>
+            <h3>Python Introduction and Basic Syntax</h3>
+            <p>Start learning Python, understand its features, and write your first simple program.</p>
+            <a class="read" href="#practice">Read tutorial →</a>
+          </article>
+          <article class="post" data-category="HTML & CSS">
+            <span class="label">HTML &amp; CSS</span>
+            <h3>Introduction to HTML</h3>
+            <p>Learn the structure of an HTML document, common tags, headings, paragraphs, and links.</p>
+            <a class="read" href="#practice">Read tutorial →</a>
+          </article>
+          <article class="post" data-category="HTML & CSS">
+            <span class="label">HTML &amp; CSS · PDF</span>
+            <h3>HTML &amp; CSS Lab Record</h3>
+            <p>Read the 57-page HTML and CSS lab record directly on this page, open it in a new tab, or download it.</p>
+
+            <!-- Embedded PDF viewer: the PDF file must be in the same folder as this HTML file. -->
+            <div class="pdf-embed">
+              <iframe
+                src="./HTML%20RECORD.docx%20(1).pdf#view=FitH"
+                title="HTML and CSS Lab Record PDF"
+                loading="lazy">
+                Your browser cannot display embedded PDFs.
+                <a href="./HTML%20RECORD.docx%20(1).pdf" target="_blank" rel="noopener">Open the PDF</a>.
+              </iframe>
+            </div>
+
+            <div class="pdf-actions">
+              <a class="pdf-view"
+                 href="./HTML%20RECORD.docx%20(1).pdf"
+                 target="_blank"
+                 rel="noopener"
+                 type="application/pdf">
+                 View PDF
+              </a>
+              <a class="pdf-download"
+                 href="./HTML%20RECORD.docx%20(1).pdf"
+                 download="HTML-CSS-Lab-Record.pdf">
+                 Download PDF
+              </a>
+            </div>
+          </article>
+          <article class="post" data-category="Data Science">
+          <span class="label">Data Science</span>
+          <h3>Introduction to Data Science</h3>
+         <p>Learn the fundamentals of Data Science, data collection, data cleaning, data analysis, visualization, and machine learning using Python.</p>
+         <a class="read" href="#practice">Read tutorial →</a>
+         </article>
+          <article class="post" data-category="Java">
+            <span class="label">Java</span>
+            <h3>Java Basics for Beginners</h3>
+            <p>Explore Java syntax, variables, data types, operators, and a first program.</p>
+            <a class="read" href="#practice">Read tutorial →</a>
+          </article>
+          <article class="post" data-category="C">
+            <span class="label">C</span>
+            <h3>Getting Started with C Programming</h3>
+            <p>Understand the structure of a C program, header files, main(), and printf().</p>
+            <a class="read" href="#practice">Read tutorial →</a>
+          </article>
+          <article class="post" data-category="C++">
+            <span class="label">C++</span>
+            <h3>C++ Variables and Data Types</h3>
+            <p>Learn how to declare variables and work with common C++ data types.</p>
+            <a class="read" href="#practice">Read tutorial →</a>
+          </article>
+          <article class="post" data-category="SQL">
+            <span class="label">SQL</span>
+            <h3>SQL SELECT Statement</h3>
+            <p>Retrieve information from database tables using SELECT, WHERE, and ORDER BY.</p>
+            <a class="read" href="#practice">Read tutorial →</a>
+          </article>
+          <article class="post" data-category="JavaScript">
+            <span class="label">JavaScript</span>
+            <h3>JavaScript Functions</h3>
+            <p>Understand function declarations, parameters, return values, and function calls.</p>
+            <a class="read" href="#practice">Read tutorial →</a>
+          </article>
+          <article class="post" data-category="PHP">
+            <span class="label">PHP</span>
+            <h3>PHP Introduction</h3>
+            <p>Learn PHP syntax and how server-side scripts can generate dynamic web pages.</p>
+            <a class="read" href="#practice">Read tutorial →</a>
+          </article>
+          <div class="empty" id="emptyMessage">No matching tutorials found. Try another search.</div>
+        </div>
+      </section>
+
+      <aside>
+        <section class="widget" id="practice">
+          <h3>Practice &amp; Challenges</h3>
+          <ul>
+            <li>Daily coding questions</li>
+            <li>Multiple-choice questions</li>
+            <li>Find the output exercises</li>
+            <li>Programming patterns</li>
+            <li>Interview preparation</li>
+          </ul>
+        </section>
+        <section class="widget" id="resources">
+          <h3>Learning Resources</h3>
+          <ul>
+            <li>Programming notes</li>
+            <li>PDF study materials</li>
+            <li>Example programs</li>
+            <li>Question papers</li>
+            <li>Useful developer tools</li>
+          </ul>
+        </section>
+        <section class="widget" id="about">
+          <h3>About Lakshman Coding</h3>
+          <p style="color:#687080;margin:0">Lakshman Coding is a learning website for programming tutorials, practical examples, coding exercises, and study resources.</p>
+        </section>
+        <div class="notice">Website owner: Add your own tutorial links, notes, PDFs, and contact details before publishing.</div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <p><strong>LAKSHMAN CODING</strong></p>
+    <p>Learn. Code. Build. Share.</p>
+    <p>© <span id="year"></span> Lakshman Coding. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const searchBox = document.getElementById('searchBox');
+    const posts = [...document.querySelectorAll('.post')];
+    const emptyMessage = document.getElementById('emptyMessage');
+    let activeCategory = '';
+
+    function filterPosts() {
+      const query = searchBox.value.trim().toLowerCase();
+      let visibleCount = 0;
+      posts.forEach(post => {
+        const matchesText = post.textContent.toLowerCase().includes(query);
+        const matchesCategory = !activeCategory || post.dataset.category === activeCategory;
+        const show = matchesText && matchesCategory;
+        post.style.display = show ? '' : 'none';
+        if (show) visibleCount++;
+      });
+      emptyMessage.style.display = visibleCount ? 'none' : 'block';
+    }
+
+    searchBox.addEventListener('input', filterPosts);
+    document.querySelectorAll('.category').forEach(link => {
+      link.addEventListener('click', () => {
+        activeCategory = link.dataset.filter;
+        searchBox.value = '';
+        filterPosts();
+      });
+    });
+    document.querySelector('nav a[href="#tutorials"]').addEventListener('click', () => {
+      activeCategory = '';
+      filterPosts();
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
