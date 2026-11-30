@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#070b18">
-<meta name="description" content="Lakshman Coding — learn web development, Python, PHP and build projects.">
-<title>Lakshman Coding | Code Your World</title>
+<meta name="description" content="Lakshman Coding V11 — an interactive coding studio with live HTML, CSS and JavaScript preview, tutorials and learning progress.">
+<title>Lakshman Coding V11.1 | Interactive Coding Studio</title>
 <style>
 :root{
  --bg:#070b18;--panel:#10182b;--panel2:#0c1324;--text:#eef5ff;
@@ -133,18 +133,417 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
  .reveal{opacity:1;transform:none}
 }
+
+/* VERSION 3.0 — NEON PARTICLE FIELD + HOLOGRAPHIC ENTRY */
+#intro{isolation:isolate}
+#entryCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.entry-content{transform-style:preserve-3d}
+.entry-logo{position:relative;isolation:isolate;transform-style:preserve-3d}
+.entry-logo:before{content:"";position:absolute;inset:-11px;border:1px solid #8b5cf688;border-radius:36px;transform:rotate(45deg);animation:logoOrbit 9s linear infinite}
+.entry-logo:after{content:"";position:absolute;inset:-20px;border:1px dashed #00e5ff55;border-radius:40px;animation:logoOrbit 15s linear infinite reverse}
+.entry-status{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:7px 12px;border:1px solid #00e5ff44;border-radius:99px;color:#9beefa;background:#00e5ff0d;font-size:9px;font-weight:900;letter-spacing:2px}
+.entry-status i{width:7px;height:7px;border-radius:50%;background:#31f7b2;box-shadow:0 0 12px #31f7b2}
+.entry-progress{width:min(260px,70vw);height:3px;margin:17px auto 0;background:#263451;border-radius:9px;overflow:hidden}
+.entry-progress span{display:block;width:100%;height:100%;transform:scaleX(0);transform-origin:left;background:var(--grad);animation:entryLoad 2.2s .3s ease-out forwards}
+.entry-shortcut{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:#7184a5;font-size:9px;letter-spacing:1.5px}
+#enterWorld:active{transform:scale(.97)}
+@keyframes logoOrbit{to{transform:rotate(405deg)}}
+@keyframes entryLoad{to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){.entry-logo:before,.entry-logo:after,.entry-progress span{animation:none!important}}
+
+/* LAKSHMAN CODING — CINEMATIC ENTRY */
+#intro{
+  position:fixed;inset:0;z-index:9999;display:grid;place-items:center;
+  overflow:hidden;background:radial-gradient(ellipse at center,#14234a 0%,#080d20 48%,#030611 100%);
+  opacity:1;visibility:visible;transition:opacity 1s ease,visibility 1s ease;
+}
+#intro.hide{opacity:0;visibility:hidden;pointer-events:none}
+.entry-particles,.entry-particles:before,.entry-particles:after{
+  position:absolute;inset:-50%;content:"";pointer-events:none;
+  background-image:radial-gradient(2px 2px at 20% 30%,#00e5ff 98%,transparent),
+    radial-gradient(2px 2px at 70% 60%,#8b5cf6 98%,transparent),
+    radial-gradient(1px 1px at 45% 80%,#fff 98%,transparent),
+    radial-gradient(2px 2px at 85% 20%,#f052d5 98%,transparent);
+  background-size:260px 260px;opacity:.45;animation:entryStars 24s linear infinite;
+}
+.entry-particles:before{transform:rotate(35deg);opacity:.35;animation-duration:34s}
+.entry-particles:after{transform:rotate(-25deg);opacity:.25;animation-duration:45s}
+.entry-content{position:relative;z-index:1;text-align:center;padding:28px 20px;max-width:900px;animation:entryReveal 1.25s cubic-bezier(.2,.8,.2,1) both}
+.entry-logo{width:126px;height:126px;margin:0 auto 25px;display:grid;place-items:center;border:1px solid rgba(0,229,255,.8);border-radius:30px;color:#00e5ff;font-size:55px;font-weight:1000;box-shadow:0 0 25px #00e5ff66,inset 0 0 30px #00e5ff22;animation:entryLogo 2.4s ease-in-out infinite alternate}
+.entry-subtitle{color:#00e5ff;font-size:11px;font-weight:900;letter-spacing:8px}
+.entry-content h1{font-size:clamp(43px,8vw,88px);line-height:.98;letter-spacing:-4px;margin:16px 0}
+.entry-content h1 span,.entry-content h1 strong{display:block}
+.entry-content h1 span{color:#f4f8ff}
+.entry-content h1 strong{font-weight:1000;background:var(--grad);background-clip:text;-webkit-background-clip:text;color:transparent}
+.entry-content>p{color:#a7b5cb;font-size:11px;letter-spacing:3px;margin:18px 0}
+.entry-languages{color:#8ff5ff;font-size:10px;font-weight:800;letter-spacing:2px;margin:27px 0}
+#enterWorld{border:0;border-radius:999px;padding:15px 27px;background:var(--grad);color:#06101a;font-weight:950;letter-spacing:.6px;box-shadow:0 0 30px #00e5ff55;transition:transform .25s,box-shadow .25s;cursor:pointer}
+#enterWorld:hover{transform:translateY(-4px) scale(1.04);box-shadow:0 0 48px #00e5ff99}
+#enterWorld:focus-visible{outline:3px solid white;outline-offset:5px}
+.entry-hint{margin-top:17px;color:#7184a5;font-size:9px;letter-spacing:3px;animation:pulse 1.5s infinite}
+@keyframes entryStars{to{transform:translate3d(8%,5%,0) rotate(12deg)}}
+@keyframes entryLogo{from{transform:rotate(-7deg) scale(.96);box-shadow:0 0 25px #00e5ff55,inset 0 0 25px #00e5ff22}to{transform:rotate(7deg) scale(1.05);box-shadow:0 0 55px #00e5ff99,inset 0 0 35px #8b5cf644}}
+@keyframes entryReveal{from{opacity:0;transform:translateY(35px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:480px){.entry-logo{width:98px;height:98px;font-size:43px;border-radius:24px}.entry-content h1{letter-spacing:-2px}.entry-languages{font-size:9px;line-height:2;letter-spacing:1px}}
+@media(prefers-reduced-motion:reduce){#intro *,#intro *:before,#intro *:after{animation:none!important;transition:none!important}}
+
+
+/* VERSION 4.0 — CINEMATIC ENTRY / HOLOGRAPHIC BOOT SEQUENCE */
+#intro{perspective:1100px}
+#intro:before,#intro:after{z-index:0}
+#intro:before{content:"";position:absolute;inset:-30%;pointer-events:none;background:conic-gradient(from 0deg at 50% 50%,transparent 0 28%,rgba(0,229,255,.08) 34%,transparent 42% 62%,rgba(139,92,246,.09) 69%,transparent 78%);filter:blur(28px);animation:entryNebula 18s linear infinite}
+#intro:after{content:"";position:absolute;left:0;right:0;top:-20%;height:35%;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(0,229,255,.09),transparent);filter:blur(12px);animation:entryScan 5s ease-in-out infinite}
+.entry-content{width:min(920px,100%);transform-style:preserve-3d;will-change:transform}
+.entry-logo{transform-style:preserve-3d;isolation:isolate;box-shadow:0 0 25px #00e5ff66,inset 0 0 30px #00e5ff22,0 0 100px #745bff22}
+.entry-logo:before,.entry-logo:after{content:"";position:absolute;inset:-13px;border:1px solid rgba(0,229,255,.55);border-radius:36px;transform:rotate(45deg);animation:entryRing 12s linear infinite}
+.entry-logo:after{inset:-23px;border-color:rgba(240,82,213,.45);border-style:dashed;animation-duration:19s;animation-direction:reverse}
+.entry-logo .logo-core{position:relative;z-index:2;text-shadow:0 0 22px #00e5ff,0 0 48px #00e5ff88}
+.entry-logo .logo-scan{position:absolute;z-index:3;left:8px;right:8px;height:2px;top:12px;background:#d9ffff;box-shadow:0 0 12px #00e5ff,0 0 25px #00e5ff;animation:logoScan 2.8s ease-in-out infinite;opacity:.8}
+.entry-content h1 span{animation:titleReveal .9s .15s both}
+.entry-content h1 strong{animation:titleReveal 1s .38s both}
+.entry-content>p{min-height:20px}
+.entry-languages{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.entry-languages span{padding:6px 10px;border:1px solid rgba(0,229,255,.22);border-radius:99px;background:rgba(9,22,43,.65);color:#a9f7ff;box-shadow:inset 0 0 14px #00e5ff0b;transition:transform .25s,border-color .25s}
+.entry-languages span:hover{transform:translateY(-4px);border-color:#00e5ff}
+.entry-actions{display:flex;align-items:center;justify-content:center;gap:13px;flex-wrap:wrap;margin-top:4px}
+#skipIntro,#soundToggle{border:1px solid rgba(145,170,210,.25);border-radius:99px;padding:12px 17px;background:rgba(9,17,35,.7);color:#b9c8df;font-size:10px;font-weight:800;letter-spacing:1px;cursor:pointer;transition:.25s}
+#skipIntro:hover,#soundToggle:hover{border-color:#00e5ff;color:#fff;transform:translateY(-2px)}
+.entry-status{backdrop-filter:blur(8px)}
+.entry-status i{animation:statusBlink 1.3s ease-in-out infinite}
+.entry-shortcut{z-index:2}
+@keyframes entryNebula{to{transform:rotate(360deg)}}
+@keyframes entryScan{0%,100%{transform:translateY(0);opacity:0}15%,75%{opacity:1}85%{transform:translateY(440%);opacity:0}}
+@keyframes entryRing{to{transform:rotate(405deg)}}
+@keyframes logoScan{0%,100%{transform:translateY(0);opacity:0}20%,80%{opacity:1}90%{transform:translateY(98px);opacity:0}}
+@keyframes titleReveal{from{opacity:0;transform:translateY(28px);filter:blur(9px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes statusBlink{50%{opacity:.35;box-shadow:0 0 3px #31f7b2}}
+@media(max-width:480px){.entry-actions{gap:8px}#skipIntro,#soundToggle{padding:11px 13px}}
+@media(prefers-reduced-motion:reduce){#intro:before,#intro:after,.entry-logo:before,.entry-logo:after,.entry-logo .logo-scan,.entry-status i{animation:none!important}.entry-content h1 span,.entry-content h1 strong{animation:none!important}}
+
+
+/* VERSION 5.0 — CINEMATIC BOOT SEQUENCE + ENERGY BURST */
+#intro{--mx:50%;--my:50%;background:radial-gradient(500px circle at var(--mx) var(--my),rgba(0,229,255,.11),transparent 65%),#030611}
+.entry-content{filter:drop-shadow(0 15px 45px rgba(0,0,0,.25))}
+.entry-logo{animation:entryLogo 2.4s ease-in-out infinite alternate,logoFloat 5s ease-in-out infinite}
+.entry-logo .logo-core{display:inline-block;animation:coreGlitch 6s infinite}
+.entry-bootline{min-height:16px;margin:12px auto 0;color:#8da5c9;font:10px/1.5 ui-monospace,Consolas,monospace;letter-spacing:1px}
+.entry-bootline:before{content:'>';color:#00e5ff;margin-right:8px}
+.entry-status{transition:border-color .3s,box-shadow .3s}
+.entry-status.ready{border-color:#31f7b277;box-shadow:0 0 22px #31f7b222}
+#enterWorld{position:relative;overflow:hidden;isolation:isolate}
+#enterWorld:before{content:"";position:absolute;inset:-2px;z-index:-1;background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.55) 48%,transparent 72%);transform:translateX(-130%);animation:buttonShine 3.8s 1s infinite}
+#intro.launching .entry-content{animation:launchZoom .95s cubic-bezier(.2,.8,.2,1) forwards}
+#intro.launching:after{content:"";position:absolute;z-index:5;left:50%;top:50%;width:20px;height:20px;border:2px solid #9ffaff;border-radius:50%;box-shadow:0 0 35px 12px #00e5ff,0 0 100px 35px #785bff;transform:translate(-50%,-50%);animation:energyBurst .85s ease-out forwards;pointer-events:none}
+.entry-content:after{content:"";position:absolute;inset:-18px;border:1px solid rgba(0,229,255,.08);border-radius:30px;pointer-events:none;transform:translateZ(-30px)}
+@keyframes logoFloat{50%{translate:0 -7px}}
+@keyframes coreGlitch{0%,94%,100%{text-shadow:0 0 22px #00e5ff,0 0 48px #00e5ff88}95%{text-shadow:3px 0 #f052d5,-3px 0 #00e5ff}}
+@keyframes buttonShine{55%,100%{transform:translateX(130%)}}
+@keyframes launchZoom{to{opacity:0;transform:scale(1.22);filter:blur(12px)}}
+@keyframes energyBurst{to{width:180vmax;height:180vmax;opacity:0;border-width:30px}}
+@media(prefers-reduced-motion:reduce){.entry-logo,.entry-logo .logo-core,#enterWorld:before{animation:none!important}#intro.launching .entry-content{animation:none!important}#intro.launching:after{display:none}}
+
+
+
+/* VERSION 6.0 — MATRIX RAIN / 3D ORBITAL CORE / LAUNCH EXPERIENCE */
+#matrixCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:.23;mix-blend-mode:screen}
+#intro .entry-content{position:relative;z-index:2}
+.entry-logo{transform:translateZ(35px);}
+.entry-logo:before{transform:rotateX(68deg) rotateZ(0deg);border-color:rgba(0,229,255,.7);box-shadow:0 0 18px #00e5ff44;}
+.entry-logo:after{transform:rotateY(68deg) rotateZ(0deg);border-color:rgba(240,82,213,.6);}
+.entry-logo .logo-core{filter:drop-shadow(0 0 12px #00e5ff)}
+.entry-bootline{font-variant-ligatures:none;text-shadow:0 0 10px #00e5ff44}
+.entry-status.ready{color:#9fffd5}
+#intro.launching{animation:launchFlash .95s ease forwards}
+#intro.launching #matrixCanvas{opacity:.65;transition:opacity .3s}
+#intro.launching .entry-logo{filter:brightness(1.7) drop-shadow(0 0 30px #00e5ff)}
+@keyframes launchFlash{0%{filter:brightness(1)}35%{filter:brightness(1.5)}100%{filter:brightness(0);opacity:0}}
+@media(prefers-reduced-motion:reduce){#matrixCanvas{display:none}.entry-logo:before,.entry-logo:after{transform:none!important}}
+
+
+/* VERSION 7.0 — INTERACTIVE CODING UNIVERSE */
+.universe-scene{
+  position:absolute;z-index:0;left:50%;top:50%;
+  width:min(88vw,680px);height:min(88vw,520px);
+  transform:translate(-50%,-50%);pointer-events:none;
+  perspective:900px;opacity:.9;filter:drop-shadow(0 0 28px #00d9ff22)
+}
+.universe-core{
+  position:absolute;left:50%;top:50%;width:clamp(72px,11vw,112px);
+  aspect-ratio:1;transform:translate(-50%,-50%);
+  border-radius:50%;overflow:hidden;
+  background:
+    radial-gradient(circle at 32% 28%,#d9ffff 0 2%,#6af4ff 5%,transparent 20%),
+    radial-gradient(ellipse at 35% 35%,#16c8e8 0 12%,#155a9b 38%,#101a53 68%,#060b20 100%);
+  box-shadow:inset -18px -12px 24px #020617, inset 8px 5px 18px #c9ffff88,
+             0 0 28px #00e5ff88,0 0 85px #755cff44;
+  animation:universePulse 4s ease-in-out infinite alternate;
+}
+.universe-core:before{
+  content:"";position:absolute;inset:-20%;
+  background:repeating-linear-gradient(165deg,transparent 0 10px,#7ffbff22 11px 13px,transparent 14px 22px);
+  border-radius:50%;transform:rotate(-24deg);animation:planetSurface 16s linear infinite
+}
+.universe-core:after{
+  content:"</>";position:absolute;inset:0;display:grid;place-items:center;
+  color:#e7ffff;font:900 clamp(17px,2.5vw,25px)/1 ui-monospace,monospace;
+  text-shadow:0 0 12px #00e5ff,0 0 28px #00e5ff
+}
+.universe-orbit{
+  position:absolute;left:50%;top:50%;border:1px solid #5eeeff66;
+  border-radius:50%;transform-style:preserve-3d;
+  box-shadow:0 0 12px #00e5ff18,inset 0 0 12px #00e5ff12
+}
+.universe-orbit.one{width:43%;height:23%;transform:translate(-50%,-50%) rotateX(68deg) rotateZ(-24deg);animation:universeOrbit 13s linear infinite}
+.universe-orbit.two{width:63%;height:34%;border-color:#bd82ff66;transform:translate(-50%,-50%) rotateX(70deg) rotateZ(48deg);animation:universeOrbit 19s linear infinite reverse}
+.universe-orbit.three{width:82%;height:46%;border-style:dashed;border-color:#00e5ff44;transform:translate(-50%,-50%) rotateX(72deg) rotateZ(8deg);animation:universeOrbit 28s linear infinite}
+.universe-satellite{
+  position:absolute;width:clamp(9px,1.4vw,14px);height:clamp(9px,1.4vw,14px);
+  border-radius:50%;background:#c8ffff;border:2px solid #00e5ff;
+  box-shadow:0 0 10px #00e5ff,0 0 24px #00e5ff99
+}
+.universe-orbit.one .universe-satellite{left:13%;top:14%}
+.universe-orbit.two .universe-satellite{right:12%;top:22%;background:#f3d5ff;border-color:#c18aff;box-shadow:0 0 12px #b77cff,0 0 24px #b77cff88}
+.universe-orbit.three .universe-satellite{left:50%;bottom:-6px}
+.universe-label{
+  position:absolute;padding:5px 9px;border:1px solid #75eaff55;
+  border-radius:99px;background:#071329bb;color:#bdfaff;
+  font:800 9px/1.2 ui-monospace,monospace;letter-spacing:1px;
+  box-shadow:0 0 18px #00e5ff16;white-space:nowrap
+}
+.universe-label.html{left:4%;top:28%}
+.universe-label.py{right:3%;top:32%;border-color:#bd82ff66;color:#e2caff}
+.universe-label.js{left:12%;bottom:22%}
+.universe-label.php{right:10%;bottom:19%;border-color:#bd82ff66;color:#e2caff}
+#intro .entry-content{z-index:2}
+#intro.launching .universe-scene{animation:portalCollapse .9s cubic-bezier(.2,.8,.2,1) forwards}
+#intro.launching .universe-core{box-shadow:0 0 55px #fff,0 0 150px #00e5ff,0 0 230px #8b5cf6}
+@keyframes universeOrbit{to{rotate:0 0 1 360deg}}
+@keyframes universePulse{to{filter:brightness(1.35);scale:1.07}}
+@keyframes planetSurface{to{transform:rotate(336deg)}}
+@keyframes portalCollapse{to{transform:translate(-50%,-50%) scale(2.8) rotate(22deg);opacity:0;filter:blur(9px)}}
+@media(max-width:600px){
+ .universe-scene{width:96vw;height:96vw;opacity:.65}
+ .universe-label{font-size:7px;padding:4px 6px}
+ .universe-label.html{left:0}.universe-label.py{right:0}
+}
+@media(prefers-reduced-motion:reduce){
+ .universe-core,.universe-core:before,.universe-orbit{animation:none!important}
+ #intro.launching .universe-scene{animation:none!important}
+}
+
+
+/* VERSION 8.0 — INTERACTIVE GALAXY NAVIGATION */
+#intro{overflow:hidden}
+.galaxy-backdrop{
+  position:absolute;inset:-15%;z-index:0;pointer-events:none;opacity:.62;
+  background:
+    radial-gradient(ellipse at 50% 50%,rgba(0,229,255,.10),transparent 24%),
+    radial-gradient(ellipse at 25% 35%,rgba(139,92,246,.13),transparent 32%),
+    radial-gradient(ellipse at 78% 68%,rgba(240,82,213,.10),transparent 30%);
+  animation:galaxyDrift 18s ease-in-out infinite alternate
+}
+.galaxy-stars{
+  position:absolute;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    radial-gradient(1px 1px at 12% 20%,#c8faff 98%,transparent),
+    radial-gradient(2px 2px at 78% 16%,#b6a1ff 98%,transparent),
+    radial-gradient(1px 1px at 64% 78%,#fff 98%,transparent),
+    radial-gradient(1px 1px at 30% 82%,#8cecff 98%,transparent),
+    radial-gradient(2px 2px at 90% 55%,#fff 98%,transparent);
+  background-size:230px 190px;opacity:.55;animation:starDrift 35s linear infinite
+}
+.universe-scene{z-index:1;pointer-events:auto;touch-action:pan-y}
+.universe-orbit{pointer-events:none}
+.universe-core{cursor:grab;pointer-events:auto;user-select:none;touch-action:none}
+.universe-core:active{cursor:grabbing}
+.universe-label{pointer-events:auto;cursor:pointer;transition:transform .2s,border-color .2s,background .2s}
+.universe-label:hover,.universe-label:focus-visible{
+  transform:scale(1.14);border-color:#fff;background:#12305acc;outline:none
+}
+.universe-hint{
+  position:absolute;left:50%;bottom:2%;transform:translateX(-50%);
+  color:#8fa9c9;font:800 8px/1.4 ui-monospace,monospace;
+  letter-spacing:1.4px;white-space:nowrap;text-align:center
+}
+.galaxy-toast{
+  position:fixed;left:50%;bottom:26px;z-index:10001;
+  transform:translate(-50%,18px);opacity:0;pointer-events:none;
+  padding:10px 15px;border:1px solid #00e5ff66;border-radius:99px;
+  color:#dffcff;background:#071329ed;box-shadow:0 0 28px #00e5ff33;
+  font:800 11px/1.3 ui-monospace,monospace;transition:.25s
+}
+.galaxy-toast.show{opacity:1;transform:translate(-50%,0)}
+#intro.launching .galaxy-backdrop{animation:galaxyLaunch .9s ease forwards}
+@keyframes galaxyDrift{to{transform:translate3d(2%,-2%,0) scale(1.08)}}
+@keyframes starDrift{to{background-position:230px 190px}}
+@keyframes galaxyLaunch{to{transform:scale(1.7);opacity:0;filter:blur(12px)}}
+@media(prefers-reduced-motion:reduce){
+ .galaxy-backdrop,.galaxy-stars{animation:none!important}
+ .galaxy-toast{transition:none}
+}
+
+
+/* VERSION 9.0 — STAGED CINEMATIC ENTRY ANIMATION */
+#intro{isolation:isolate}
+#intro:before{
+  content:"";position:absolute;z-index:1;left:50%;top:50%;
+  width:18vmax;height:18vmax;border:1px solid #00e5ff88;border-radius:50%;
+  transform:translate(-50%,-50%) scale(.1);opacity:0;pointer-events:none;
+}
+#intro.launching:before{animation:entryShockwave .85s ease-out forwards}
+.entry-content > .universe-scene{opacity:0;animation:universeArrive 1.25s .15s cubic-bezier(.16,1,.3,1) forwards}
+.entry-content > .entry-logo{opacity:0;animation:logoSlam .9s .55s cubic-bezier(.16,1,.3,1) forwards,entryLogo 2.4s 1.5s ease-in-out infinite alternate}
+.entry-content > .entry-subtitle{opacity:0;animation:lineReveal .65s 1.05s ease-out forwards}
+.entry-content > h1{opacity:0;animation:titleRise .9s 1.25s cubic-bezier(.16,1,.3,1) forwards}
+.entry-content > p{opacity:0;animation:lineReveal .7s 1.65s ease-out forwards}
+.entry-content > .entry-languages{opacity:0;animation:lineReveal .7s 1.9s ease-out forwards}
+.entry-content > .entry-actions{opacity:0;animation:buttonRise .8s 2.15s cubic-bezier(.16,1,.3,1) forwards}
+.entry-content > .entry-progress{opacity:0;animation:lineReveal .5s 2.4s ease-out forwards}
+.entry-content > .entry-status{opacity:0;animation:lineReveal .5s 2.55s ease-out forwards}
+.entry-content > .entry-hint,.entry-content > .entry-bootline{opacity:0;animation:lineReveal .5s 2.8s ease-out forwards}
+.entry-content h1 span,.entry-content h1 strong{transform-origin:center;will-change:transform,filter}
+.entry-content h1 strong{text-shadow:0 0 32px #00e5ff22}
+.entry-actions button{position:relative;overflow:hidden}
+.entry-actions button:after{
+  content:"";position:absolute;top:-80%;left:-45%;width:35%;height:260%;
+  background:linear-gradient(90deg,transparent,#ffffffaa,transparent);
+  transform:rotate(24deg);animation:buttonShine 3.2s 3s ease-in-out infinite;
+  pointer-events:none
+}
+.entry-content > .entry-logo .logo-core{display:block;animation:coreGlitch 5s 2s steps(1,end) infinite}
+.entry-bootline{min-height:16px;text-shadow:0 0 12px #00e5ff77}
+#intro.launching .entry-content{animation:portalZoom .72s cubic-bezier(.7,0,.84,0) forwards}
+#intro.launching .entry-logo{filter:brightness(2.2)}
+@keyframes universeArrive{
+  0%{opacity:0;transform:translate(-50%,-44%) scale(.45) rotate(-22deg);filter:blur(12px)}
+  70%{opacity:1;filter:blur(0)}
+  100%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}
+}
+@keyframes logoSlam{
+  0%{opacity:0;transform:translateY(45px) rotateX(80deg) scale(.25);filter:blur(15px)}
+  65%{opacity:1;transform:translateY(-7px) rotateX(-8deg) scale(1.12);filter:blur(0)}
+  100%{opacity:1;transform:translateY(0) rotateX(0) scale(1)}
+}
+@keyframes lineReveal{from{opacity:0;transform:translateY(16px);filter:blur(7px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes titleRise{
+  0%{opacity:0;transform:translateY(35px) scale(.88);filter:blur(12px);letter-spacing:8px}
+  100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0);letter-spacing:inherit}
+}
+@keyframes buttonRise{from{opacity:0;transform:translateY(24px) scale(.92)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes buttonShine{0%,55%{left:-45%}78%,100%{left:135%}}
+@keyframes coreGlitch{
+  0%,92%,96%,100%{filter:none;transform:translateX(0)}
+  93%{filter:drop-shadow(3px 0 #f052d5);transform:translateX(2px)}
+  94%{filter:drop-shadow(-3px 0 #00e5ff);transform:translateX(-2px)}
+}
+@keyframes entryShockwave{
+  0%{opacity:.9;transform:translate(-50%,-50%) scale(.1);box-shadow:0 0 20px #00e5ff,inset 0 0 20px #00e5ff}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(15);box-shadow:0 0 90px #8b5cf6,inset 0 0 50px #00e5ff}
+}
+@keyframes portalZoom{to{opacity:0;transform:scale(1.22);filter:blur(10px)}}
+@media(max-height:720px){
+ .entry-content{transform:scale(.82);transform-origin:center}
+ .universe-scene{opacity:.55}
+}
+@media(prefers-reduced-motion:reduce){
+ #intro:before,.entry-content>*{animation:none!important;opacity:1!important;filter:none!important;transform:none!important}
+ .entry-actions button:after{display:none}
+}
+
+
+/* VERSION 10.0 — LOGICAL, ACCESSIBLE ENTRY FLOW */
+.entry-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.entry-actions .secondary-entry{
+  border:1px solid #5eeeff88;border-radius:999px;padding:13px 20px;
+  color:#dffcff;background:#081329cc;font-weight:850;letter-spacing:.5px;
+  cursor:pointer;transition:transform .2s,border-color .2s,background .2s
+}
+.entry-actions .secondary-entry:hover,.entry-actions .secondary-entry:focus-visible{
+  transform:translateY(-2px);border-color:#fff;background:#10284acc;outline:2px solid #00e5ff55
+}
+.universe-label{font:inherit;font-size:9px}
+.universe-label:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.entry-bootline{min-height:1.4em;color:#8ff5ff;font:800 10px/1.4 ui-monospace,monospace;letter-spacing:1.3px}
+@media(prefers-reduced-motion:reduce){
+ .entry-actions button,.universe-label{transition:none!important}
+}
+
+
+/* V11.0 — Interactive Coding Studio */
+.studio-shell{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(320px,.88fr);gap:18px;align-items:stretch}
+.studio-panel{background:linear-gradient(145deg,rgba(17,28,50,.98),rgba(8,15,29,.98));border:1px solid rgba(0,229,255,.2);border-radius:20px;overflow:hidden;min-width:0;box-shadow:var(--shadow)}
+.studio-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:13px 16px;border-bottom:1px solid var(--line);background:rgba(4,10,22,.65)}
+.studio-tabs{display:flex;gap:7px;flex-wrap:wrap}
+.studio-tab,.studio-action{border:1px solid var(--line);background:#101b30;color:#c8d8ef;border-radius:10px;padding:8px 12px;font-size:12px;font-weight:800}
+.studio-tab[aria-selected="true"]{color:#06101a;background:var(--grad);border-color:transparent}
+.studio-actions{display:flex;gap:8px;flex-wrap:wrap}
+.studio-action.primary{background:var(--grad);color:#06101a;border-color:transparent}
+.studio-action:hover,.studio-tab:hover{border-color:var(--cyan)}
+.editor-label{display:flex;justify-content:space-between;align-items:center;padding:10px 15px;color:#9fb2cd;font-size:11px;border-bottom:1px solid var(--line)}
+.editor-label span:last-child{color:#5eead4}
+.code-editor{display:block;width:100%;min-height:330px;resize:vertical;border:0;outline:0;padding:18px;background:#080e1c;color:#dcecff;font:13px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:2;white-space:pre;overflow:auto}
+.code-editor:focus{box-shadow:inset 0 0 0 1px rgba(0,229,255,.35)}
+.editor-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 15px;color:#8ea2bf;font-size:11px;border-top:1px solid var(--line)}
+.preview-frame{width:100%;height:430px;border:0;background:white;display:block}
+.preview-placeholder{padding:18px;color:#9fb2cd;font-size:12px}
+.studio-status{padding:10px 15px;background:#081322;color:#8cecff;font-size:11px;border-top:1px solid var(--line);min-height:39px}
+.studio-info{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.info-tile{padding:17px;border:1px solid var(--line);border-radius:15px;background:rgba(13,23,42,.72)}
+.info-tile strong{display:block;font-size:19px;color:#eafaff}
+.info-tile span{font-size:11px;color:var(--muted)}
+.starter-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.starter-btn{border:1px solid var(--line);background:transparent;color:#c6d7ec;border-radius:999px;padding:7px 11px;font-size:11px;font-weight:800}
+.starter-btn:hover{border-color:var(--cyan);color:var(--cyan)}
+.learning-dashboard{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.progress-card{padding:23px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#111d37,#0a1020)}
+.progress-track{height:9px;background:#26344d;border-radius:99px;overflow:hidden;margin:13px 0}
+.progress-fill{height:100%;width:0;background:var(--grad);border-radius:99px;transition:width .3s}
+.task-list{display:grid;gap:12px;margin-top:15px}
+.task-list label{display:flex;align-items:center;gap:10px;color:#c8d8ec;font-size:13px;cursor:pointer}
+.task-list input{accent-color:#00e5ff;width:17px;height:17px}
+.studio-note{padding:15px;border:1px solid rgba(139,92,246,.28);border-radius:14px;color:#c9d6ea;background:rgba(139,92,246,.07);font-size:12px;margin-top:16px}
+@media(max-width:850px){.studio-shell{grid-template-columns:1fr}.preview-frame{height:360px}.learning-dashboard{grid-template-columns:1fr}}
+@media(max-width:520px){.studio-info{grid-template-columns:1fr}.code-editor{min-height:280px;font-size:12px}.studio-toolbar{align-items:flex-start}.preview-frame{height:320px}}
+
 </style>
 </head>
 <body>
 <div class="ambient"></div>
 
-<div id="intro" aria-label="Lakshman Coding intro">
- <div class="intro-content">
-  <div class="intro-symbol">&lt;/&gt;</div>
-  <h1><span class="gradient-text">LAKSHMAN</span><br>CODING</h1>
-  <p>INITIALIZING YOUR CODING WORLD</p>
-  <div class="intro-line"><i></i></div>
- </div>
+<div id="intro" aria-label="Lakshman Coding cinematic entry">
+  <canvas id="entryCanvas" aria-hidden="true"></canvas>
+  <canvas id="matrixCanvas" aria-hidden="true"></canvas>
+  <div class="entry-particles" aria-hidden="true"></div>
+  <div class="galaxy-backdrop" aria-hidden="true"></div>
+  <div class="galaxy-stars" aria-hidden="true"></div>
+  <div class="entry-content">
+
+    <div class="universe-scene" id="universeScene" aria-hidden="true">
+      <div class="universe-core"></div>
+      <div class="universe-orbit one"><i class="universe-satellite"></i></div>
+      <div class="universe-orbit two"><i class="universe-satellite"></i></div>
+      <div class="universe-orbit three"><i class="universe-satellite"></i></div>
+      <button type="button" class="universe-label html" data-language="HTML5" aria-label="Explore HTML5">HTML5</button>
+      <button type="button" class="universe-label py" data-language="PYTHON" aria-label="Explore Python">PYTHON</button>
+      <button type="button" class="universe-label js" data-language="JAVASCRIPT" aria-label="Explore JavaScript">JAVASCRIPT</button>
+      <button type="button" class="universe-label php" data-language="PHP · MYSQL" aria-label="Explore PHP and MySQL">PHP · MYSQL</button>
+    </div>
+    <div class="entry-logo" aria-label="Lakshman Coding logo"><span class="logo-core">&lt;/&gt;</span><i class="logo-scan" aria-hidden="true"></i></div>
+    <div class="entry-subtitle">WELCOME TO</div>
+    <h1><span>LAKSHMAN</span><strong>CODING</strong></h1>
+    <p>YOUR CREATIVITY. YOUR CODE. YOUR WORLD.</p>
+    <div class="entry-languages" aria-label="Programming languages"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Python</span><span>PHP</span></div>
+    <div class="entry-actions">
+      <button id="enterWorld" type="button">ENTER CODING WORLD <span aria-hidden="true">→</span></button>
+      <button id="skipIntro" type="button">SKIP INTRO ↗</button>
+      <button id="soundToggle" type="button" aria-pressed="false">♫ SOUND OFF</button>
+    </div>
+    <div class="entry-progress" aria-hidden="true"><span></span></div>
+    <div class="entry-status"><i></i> ALL SYSTEMS ONLINE</div>
+    <div class="entry-hint" id="entryHint" aria-live="polite">BOOTING CREATIVE ENGINE · READY WHEN YOU ARE</div>
+    <div class="entry-bootline" id="entryBootline" aria-live="polite">INITIALIZING VISUAL ENGINE...</div>
+  </div>
+<div class="entry-shortcut">PRESS ENTER TO CONTINUE · LAKSHMAN CODING ©</div>
 </div>
 
 <header>
@@ -155,12 +554,14 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
   </a>
   <nav id="nav">
    <a href="#home" class="active">Home</a>
+   <a href="#studio">Studio</a>
    <a href="#learn">Learn</a>
+   <a href="#progress">Progress</a>
    <a href="#projects">Projects</a>
    <a href="#about">About</a>
    <a href="#contact">Contact</a>
   </nav>
-  <a class="nav-cta" href="#learn">Start Learning ↗</a>
+  <a class="nav-cta" href="#studio">Open Studio ↗</a>
   <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
  </div>
 </header>
@@ -188,6 +589,86 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
   <div class="float-tag tag-python">🐍 Python</div>
   <div class="float-tag tag-js">JS · JavaScript</div>
   <div class="float-tag tag-php">PHP · MySQL</div>
+ </div>
+</section>
+
+
+<section class="section" id="studio">
+ <div class="container">
+  <div class="section-head reveal">
+   <div><div class="kicker">V11.0 · Build something real</div><h2>Interactive coding studio</h2></div>
+   <p>Write HTML, CSS and JavaScript in the editor, run your project, and inspect the live result. Your work is saved in this browser.</p>
+  </div>
+  <div class="studio-shell reveal">
+   <div class="studio-panel">
+    <div class="studio-toolbar">
+     <div class="studio-tabs" role="tablist" aria-label="Code language">
+      <button class="studio-tab" type="button" data-editor-tab="html" role="tab" aria-selected="true">HTML</button>
+      <button class="studio-tab" type="button" data-editor-tab="css" role="tab" aria-selected="false">CSS</button>
+      <button class="studio-tab" type="button" data-editor-tab="js" role="tab" aria-selected="false">JavaScript</button>
+     </div>
+     <div class="studio-actions">
+      <button class="studio-action" type="button" id="saveCodeBtn">Save</button>
+      <button class="studio-action" type="button" id="resetCodeBtn">Reset</button>
+      <button class="studio-action primary" type="button" id="runCodeBtn">▶ Run code</button>
+     </div>
+    </div>
+    <div class="editor-label"><span id="editorFileName">index.html</span><span>● LOCAL EDITOR</span></div>
+    <textarea class="code-editor" id="codeEditor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Code editor"></textarea>
+    <div class="editor-foot"><span id="lineCount">1 line</span><span>Tip: Ctrl + Enter to run</span></div>
+    <div class="studio-status" id="studioStatus" role="status" aria-live="polite">Ready. Edit your code and select Run code.</div>
+   </div>
+   <div class="studio-panel">
+    <div class="studio-toolbar">
+     <strong style="font-size:13px">Live preview</strong>
+     <div class="studio-actions">
+      <button class="studio-action" type="button" id="refreshPreviewBtn">Refresh ↻</button>
+      <button class="studio-action" type="button" id="openPreviewBtn">Open preview ↗</button>
+     </div>
+    </div>
+    <iframe class="preview-frame" id="livePreview" title="Live website preview" sandbox="allow-scripts allow-forms allow-modals"></iframe>
+    <div class="studio-status" id="previewStatus">Preview is isolated from the main website.</div>
+   </div>
+  </div>
+  <div class="starter-row" aria-label="Starter examples">
+   <span style="align-self:center;color:var(--muted);font-size:11px;font-weight:800">STARTER PROJECTS</span>
+   <button class="starter-btn" type="button" data-starter="welcome">✨ Welcome page</button>
+   <button class="starter-btn" type="button" data-starter="card">🪪 Profile card</button>
+   <button class="starter-btn" type="button" data-starter="counter">🔢 Counter app</button>
+  </div>
+  <div class="studio-info">
+   <div class="info-tile"><strong>3 languages</strong><span>HTML · CSS · JavaScript</span></div>
+   <div class="info-tile"><strong>Live preview</strong><span>Run and test your page instantly</span></div>
+   <div class="info-tile"><strong>Browser storage</strong><span>Save and restore your editor code</span></div>
+  </div>
+  <div class="studio-note"><strong>About execution:</strong> HTML, CSS and JavaScript run directly in this browser-based studio. Python and PHP learning guides remain available below; running Python or PHP requires a suitable runtime/server and is not simulated by this editor.</div>
+ </div>
+</section>
+
+<section class="section" id="progress">
+ <div class="container">
+  <div class="section-head reveal">
+   <div><div class="kicker">Your learning journey</div><h2>Learning dashboard</h2></div>
+   <p>Mark the milestones you complete. Your checklist and progress are stored locally in this browser.</p>
+  </div>
+  <div class="learning-dashboard reveal">
+   <div class="progress-card">
+    <div class="kicker">Your progress</div>
+    <h3 style="margin:7px 0 0;font-size:27px"><span id="progressPercent">0%</span> completed</h3>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <p style="margin:0;color:var(--muted);font-size:12px" id="progressText">0 of 5 milestones completed</p>
+   </div>
+   <div class="progress-card">
+    <div class="kicker">Getting started</div>
+    <div class="task-list" id="learningTasks">
+     <label><input type="checkbox" data-task="html"> Complete HTML fundamentals</label>
+     <label><input type="checkbox" data-task="css"> Practice CSS layouts</label>
+     <label><input type="checkbox" data-task="js"> Build a JavaScript interaction</label>
+     <label><input type="checkbox" data-task="project"> Create your first project</label>
+     <label><input type="checkbox" data-task="review"> Review and improve your code</label>
+    </div>
+   </div>
+  </div>
  </div>
 </section>
 
@@ -368,7 +849,7 @@ console.log("Code your world.");</code></pre>
    </div>
    <form class="contact-form reveal" id="contactForm">
     <div class="field"><label for="name">Your name</label><input id="name" name="name" required maxlength="80" placeholder="Enter your name"></div>
-    <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" required maxlength="120" placeholder="you@example.com"></div>
+    <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" required maxlength="120" placeholder="you\@example.com"></div>
     <div class="field"><label for="message">Message</label><textarea id="message" name="message" required maxlength="2000" placeholder="Tell me what you're thinking..."></textarea></div>
     <button class="btn" type="submit">Prepare email →</button>
     <p class="form-note" id="formNote">This form opens your default email application; it does not send or store messages on this website.</p>
@@ -380,7 +861,7 @@ console.log("Code your world.");</code></pre>
 
 <footer>
  <div class="container footer-row">
-  <span>© <span id="year"></span> Lakshman Coding. Built with curiosity and code.</span>
+  <span>© <span id="year"></span> Lakshman Coding. V11.0 · Built with curiosity and code.</span>
   <span>HTML · CSS · JavaScript · Python · PHP</span>
   <a href="#home" style="color:var(--cyan)">Back to top ↑</a>
  </div>
@@ -390,7 +871,222 @@ console.log("Code your world.");</code></pre>
 
 <script>
 const intro=document.getElementById('intro');
-window.addEventListener('load',()=>setTimeout(()=>intro.classList.add('hide'),2600));
+const enterWorld=document.getElementById('enterWorld');
+let hasEntered=false;
+function enterCodingWorld(){
+  if(hasEntered || !intro || !intro.isConnected) return;
+  hasEntered=true;
+  if(enterWorld) enterWorld.disabled=true;
+  const skipButton=document.getElementById('skipIntro');
+  if(skipButton) skipButton.disabled=true;
+
+  const bootline=document.getElementById('entryBootline');
+  if(bootline) bootline.textContent='PORTAL OPENING · WELCOME TO LAKSHMAN CODING';
+
+  intro.classList.add('launching');
+  document.body.classList.add('site-entered');
+
+  const finishEntry=()=>{
+    intro.classList.add('hide');
+    window.setTimeout(()=>{
+      if(intro.isConnected) intro.remove();
+      document.body.classList.remove('site-entered');
+    },1100);
+  };
+
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.setTimeout(finishEntry,reduced?0:520);
+}
+enterWorld.addEventListener('click',enterCodingWorld);
+const skipIntro=document.getElementById('skipIntro');
+if(skipIntro)skipIntro.addEventListener('click',enterCodingWorld);
+document.addEventListener('keydown',event=>{
+  if((event.key==='Enter'||event.key==='Escape') && intro && !hasEntered) enterCodingWorld();
+});
+
+
+// Version 4 entry interactions: subtle 3D tilt and opt-in interface sound.
+(()=>{
+  const panel=document.querySelector('#intro .entry-content');
+  const soundButton=document.getElementById('soundToggle');
+  const hint=document.getElementById('entryHint');
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(panel&&!reduce){
+    window.addEventListener('pointermove',event=>{
+      if(!intro||hasEntered)return;
+      const x=(event.clientX/window.innerWidth-.5)*2;
+      const y=(event.clientY/window.innerHeight-.5)*2;
+      panel.style.transform=`rotateY(${x*3}deg) rotateX(${-y*3}deg)`;
+    },{passive:true});
+    intro.addEventListener('pointerleave',()=>{panel.style.transform='rotateY(0) rotateX(0)'},{passive:true});
+  }
+  let soundOn=false,audioContext=null;
+  function playTone(){
+    if(!soundOn)return;
+    try{
+      audioContext=audioContext||new (window.AudioContext||window.webkitAudioContext)();
+      if(audioContext.state==='suspended')audioContext.resume();
+      const osc=audioContext.createOscillator(),gain=audioContext.createGain();
+      osc.type='sine';osc.frequency.setValueAtTime(520,audioContext.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(880,audioContext.currentTime+.12);
+      gain.gain.setValueAtTime(.0001,audioContext.currentTime);
+      gain.gain.exponentialRampToValueAtTime(.045,audioContext.currentTime+.015);
+      gain.gain.exponentialRampToValueAtTime(.0001,audioContext.currentTime+.2);
+      osc.connect(gain);gain.connect(audioContext.destination);osc.start();osc.stop(audioContext.currentTime+.21);
+    }catch(error){/* Audio is an optional enhancement; the entry remains fully usable. */}
+  }
+  if(soundButton){
+    soundButton.addEventListener('click',()=>{
+      soundOn=!soundOn;soundButton.setAttribute('aria-pressed',String(soundOn));
+      soundButton.textContent=soundOn?'♫ SOUND ON':'♫ SOUND OFF';
+      if(hint)hint.textContent=soundOn?'AUDIO EXPERIENCE ENABLED':'SOUND MUTED · ENTER WHEN READY';
+      playTone();
+    });
+  }
+  if(enterWorld)enterWorld.addEventListener('click',playTone,{once:true});
+})();
+
+// Version 5 boot diagnostics and cinematic launch sequence.
+(()=>{
+  const root=document.getElementById('intro');
+  const boot=document.getElementById('entryBootline');
+  const status=document.querySelector('.entry-status');
+  const enter=document.getElementById('enterWorld');
+  if(!root||!boot)return;
+  const steps=[
+    'INITIALIZING VISUAL ENGINE...',
+    'LOADING HOLOGRAPHIC INTERFACE...',
+    'CONNECTING HTML · CSS · JAVASCRIPT...',
+    'PREPARING PYTHON · PHP MODULES...',
+    'MATRIX DISPLAY ONLINE...',
+    'ORBITAL CORE SYNCHRONIZED...',
+    'LAKSHMAN CODING SYSTEM READY.'
+  ];
+  let index=0;
+  const bootTimer=window.setInterval(()=>{
+    if(!document.body.contains(root)){clearInterval(bootTimer);return;}
+    boot.textContent=steps[Math.min(index,steps.length-1)];
+    if(index===steps.length-1&&status)status.classList.add('ready');
+    index++;
+    if(index>=steps.length)clearInterval(bootTimer);
+  },520);
+  const setGlow=e=>{
+    if(!root||root.classList.contains('hide'))return;
+    root.style.setProperty('--mx',e.clientX+'px');
+    root.style.setProperty('--my',e.clientY+'px');
+  };
+  root.addEventListener('pointermove',setGlow,{passive:true});
+  if(enter)enter.addEventListener('click',()=>{
+    root.classList.add('launching');
+    window.setTimeout(()=>root.classList.remove('launching'),950);
+  },{once:true});
+})();
+
+// Lightweight animated particle network for the cinematic intro.
+(()=>{
+  const canvas=document.getElementById('entryCanvas');
+  if(!canvas) return;
+  const ctx=canvas.getContext('2d');
+  const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let width=0,height=0,particles=[],raf=0;
+  const pointer={x:-1000,y:-1000};
+  function resize(){
+    const dpr=Math.min(window.devicePixelRatio||1,2);
+    width=window.innerWidth;height=window.innerHeight;
+    canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
+    canvas.style.width=width+'px';canvas.style.height=height+'px';
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    const count=Math.min(95,Math.max(35,Math.floor(width/15)));
+    particles=Array.from({length:count},()=>({x:Math.random()*width,y:Math.random()*height,vx:(Math.random()-.5)*.45,vy:(Math.random()-.5)*.45,r:Math.random()*1.7+.5}));
+    if(reduceMotion) draw();
+  }
+  function draw(){
+    ctx.clearRect(0,0,width,height);
+    for(let i=0;i<particles.length;i++){
+      const a=particles[i];
+      if(!reduceMotion){a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>width)a.vx*=-1;if(a.y<0||a.y>height)a.vy*=-1;}
+      const dx=a.x-pointer.x,dy=a.y-pointer.y;
+      if(dx*dx+dy*dy<11000){a.x+=dx*.0008;a.y+=dy*.0008;}
+      ctx.beginPath();ctx.arc(a.x,a.y,a.r,0,Math.PI*2);ctx.fillStyle='rgba(120,225,255,.8)';ctx.fill();
+      for(let j=i+1;j<particles.length;j++){
+        const b=particles[j],dist=Math.hypot(a.x-b.x,a.y-b.y);
+        if(dist<115){ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.strokeStyle=`rgba(75,175,255,${(1-dist/115)*.22})`;ctx.lineWidth=.7;ctx.stroke();}
+      }
+    }
+    if(!reduceMotion)raf=requestAnimationFrame(draw);
+  }
+  window.addEventListener('resize',resize,{passive:true});
+  window.addEventListener('pointermove',e=>{pointer.x=e.clientX;pointer.y=e.clientY},{passive:true});
+  resize();if(!reduceMotion)raf=requestAnimationFrame(draw);
+  intro.addEventListener('transitionend',()=>{cancelAnimationFrame(raf);window.removeEventListener('resize',resize);},{once:true});
+})();
+// Version 6: subtle Matrix-style code rain behind the entry interface.
+(()=>{
+  const canvas=document.getElementById('matrixCanvas');
+  const root=document.getElementById('intro');
+  if(!canvas||!root)return;
+  const ctx=canvas.getContext('2d');
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const glyphs='01<>[]{}#$%アイウエオカキクケコ';
+  let w=0,h=0,drops=[],raf=0,last=0;
+  function resize(){
+    const dpr=Math.min(window.devicePixelRatio||1,2);
+    w=window.innerWidth;h=window.innerHeight;
+    canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+    canvas.style.width=w+'px';canvas.style.height=h+'px';
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    const cols=Math.ceil(w/19);
+    drops=Array.from({length:cols},()=>Math.random()*-(h/18));
+    if(reduce)draw(0);
+  }
+  function draw(now){
+    if(!reduce&&now-last<45){raf=requestAnimationFrame(draw);return;}
+    last=now;
+    ctx.fillStyle='rgba(3,6,17,.12)';ctx.fillRect(0,0,w,h);
+    ctx.font='12px monospace';
+    for(let i=0;i<drops.length;i++){
+      const y=drops[i]*18;
+      const ch=glyphs[Math.floor(Math.random()*glyphs.length)];
+      ctx.fillStyle=(i%7===0)?'rgba(0,229,255,.9)':'rgba(42,190,150,.55)';
+      ctx.fillText(ch,i*19,y);
+      if(y>h&&Math.random()>.975)drops[i]=0;
+      if(!reduce)drops[i]+=.42+Math.random()*.45;
+    }
+    if(!reduce&&root.isConnected&&!root.classList.contains('hide'))raf=requestAnimationFrame(draw);
+  }
+  window.addEventListener('resize',resize,{passive:true});
+  resize();
+  if(!reduce)raf=requestAnimationFrame(draw);
+  root.addEventListener('transitionend',()=>{cancelAnimationFrame(raf);window.removeEventListener('resize',resize);},{once:true});
+})();
+
+
+// Version 7: pointer-reactive 3D coding universe (decorative, no external assets).
+(()=>{
+  const scene=document.getElementById('universeScene');
+  const intro=document.getElementById('intro');
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!scene||!intro||reduced)return;
+  let frame=0,px=0,py=0;
+  const move=e=>{
+    if(hasEntered||!intro.isConnected)return;
+    const x=(e.clientX/window.innerWidth-.5)*2;
+    const y=(e.clientY/window.innerHeight-.5)*2;
+    px=x;py=y;
+    if(!frame)frame=requestAnimationFrame(()=>{
+      scene.style.marginLeft=(px*9)+'px';
+      scene.style.marginTop=(py*7)+'px';
+      scene.style.rotate=(px*2)+'deg';
+      frame=0;
+    });
+  };
+  window.addEventListener('pointermove',move,{passive:true});
+  intro.addEventListener('transitionend',()=>{
+    window.removeEventListener('pointermove',move);
+    if(frame)cancelAnimationFrame(frame);
+  },{once:true});
+})();
+
 document.getElementById('year').textContent=new Date().getFullYear();
 
 const menuBtn=document.getElementById('menuBtn');
@@ -436,6 +1132,194 @@ document.getElementById('contactForm').addEventListener('submit',e=>{
  document.getElementById('formNote').textContent='Opening your email application. Review the draft and send it from there.';
  window.location.href=`mailto:?subject=${subject}&body=${body}`;
 });
+
+// Version 8: drag-to-rotate planet and clickable language satellites.
+(()=>{
+  const core=document.querySelector('.universe-core');
+  const scene=document.getElementById('universeScene');
+  const intro=document.getElementById('intro');
+  const toast=document.getElementById('galaxyToast');
+  if(!core||!scene||!intro)return;
+
+  let dragging=false,startX=0,startY=0,rotX=0,rotY=0,toastTimer;
+  const announce=message=>{
+    if(!toast)return;
+    toast.textContent=message;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(()=>toast.classList.remove('show'),1900);
+  };
+
+  core.addEventListener('pointerdown',event=>{
+    if(event.pointerType==='mouse' && event.button!==0)return;
+    dragging=true;startX=event.clientX;startY=event.clientY;
+    core.setPointerCapture(event.pointerId);
+  });
+  core.addEventListener('pointermove',event=>{
+    if(!dragging)return;
+    const dx=event.clientX-startX,dy=event.clientY-startY;
+    rotY+=dx*.45;rotX=Math.max(-35,Math.min(35,rotX-dy*.35));
+    core.style.transform=`translate(-50%,-50%) rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+    startX=event.clientX;startY=event.clientY;
+  });
+  const stopDrag=()=>{dragging=false};
+  core.addEventListener('pointerup',stopDrag);
+  core.addEventListener('pointercancel',stopDrag);
+  core.addEventListener('lostpointercapture',stopDrag);
+
+  document.querySelectorAll('[data-language]').forEach(button=>{
+    button.addEventListener('click',()=>{
+      const language=button.dataset.language;
+      const targetId=language.startsWith('HTML')?'html-guide':
+        language.startsWith('PYTHON')?'python-guide':
+        language.startsWith('JAVASCRIPT')?'js-guide':'php-guide';
+      const target=document.getElementById(targetId);
+      announce(`${language} SELECTED · OPENING LEARNING GUIDE`);
+      if(target){
+        sessionStorage.setItem('lakshmanCodingTarget',targetId);
+        enterCodingWorld();
+      }
+    });
+  });
+})();
+
+
+// V11.0 — Real browser-based HTML/CSS/JavaScript coding studio.
+(()=>{
+ const editor=document.getElementById('codeEditor');
+ const frame=document.getElementById('livePreview');
+ if(!editor||!frame)return;
+ const defaults={
+  html:`<main class="page">
+  <p class="eyebrow">MY FIRST WEB PROJECT</p>
+  <h1>Hello, <span>Lakshman Coding!</span></h1>
+  <p>Edit the HTML, CSS and JavaScript tabs, then run your code.</p>
+  <button id="helloButton">Click me</button>
+  <p id="message" aria-live="polite">Your project starts here.</p>
+</main>`,
+  css:`*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b1020;color:#eef5ff;font-family:system-ui,sans-serif}
+.page{max-width:620px;margin:30px;padding:42px;border:1px solid #344568;border-radius:24px;background:linear-gradient(145deg,#172541,#10172b);box-shadow:0 20px 60px #0006}
+.eyebrow{color:#00dffc;font-size:12px;font-weight:800;letter-spacing:2px}
+h1{font-size:clamp(30px,6vw,52px);line-height:1.05}
+h1 span{color:#00dffc}
+p{line-height:1.7;color:#c3d0e5}
+button{padding:12px 19px;border:0;border-radius:99px;background:linear-gradient(100deg,#00e5ff,#9a6cff);font-weight:800;cursor:pointer}`,
+  js:`const button=document.querySelector('#helloButton');
+button.addEventListener('click',()=>{
+  document.querySelector('#message').textContent='Great work! You just ran JavaScript. 🚀';
+});`
+ };
+ const starters={
+  welcome:{html:defaults.html,css:defaults.css,js:defaults.js},
+  card:{
+   html:`<article class="profile"><div class="avatar">LC</div><h1>My Profile</h1><p>Future developer · Creative thinker</p><a href="#">Explore my work</a></article>`,
+   css:`body{min-height:100vh;display:grid;place-items:center;margin:0;background:#10172a;font-family:system-ui;color:#edf6ff}.profile{text-align:center;padding:42px;border-radius:24px;background:#1c2b49;box-shadow:0 20px 60px #0005}.avatar{margin:auto;width:90px;height:90px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#00e5ff,#a56bff);font-size:30px;font-weight:900;color:#06101a}h1{margin-bottom:4px}p{color:#b6c8df}a{color:#00e5ff}`,
+   js:`document.querySelector('a').addEventListener('click',event=>{event.preventDefault();alert('Your profile link works!')});`
+  },
+  counter:{
+   html:`<main class="counter"><h1>Counter App</h1><strong id="count">0</strong><div><button id="minus">−</button><button id="plus">+</button><button id="clear">Reset</button></div></main>`,
+   css:`body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b1020;color:white;font-family:system-ui}.counter{text-align:center;padding:35px;background:#172541;border-radius:22px}.counter strong{display:block;font-size:75px;color:#00e5ff;margin:15px}button{padding:10px 18px;margin:5px;border:0;border-radius:9px;cursor:pointer;font-weight:bold}`,
+   js:`let count=0;const output=document.querySelector('#count');function update(){output.textContent=count}document.querySelector('#plus').onclick=()=>{count++;update()};document.querySelector('#minus').onclick=()=>{count--;update()};document.querySelector('#clear').onclick=()=>{count=0;update()};`
+  }
+ };
+ let current='html', lastBlobUrl=null;
+ function readStore(key,fallback){
+  try{const value=localStorage.getItem(key);return value?JSON.parse(value):fallback;}
+  catch(error){return fallback;}
+ }
+ function writeStore(key,value){
+  try{localStorage.setItem(key,JSON.stringify(value));return true;}
+  catch(error){return false;}
+ }
+ function getCode(){const stored=readStore('lc-v11-code',null);return stored&&typeof stored==='object'?{...defaults,...stored}:{...defaults};}
+ let code=getCode();
+ function setStatus(message){document.getElementById('studioStatus').textContent=message;}
+ function updateEditor(){
+  editor.value=code[current];
+  document.getElementById('editorFileName').textContent={html:'index.html',css:'style.css',js:'script.js'}[current];
+  updateLineCount();
+  document.querySelectorAll('[data-editor-tab]').forEach(tab=>{
+   const active=tab.dataset.editorTab===current;
+   tab.setAttribute('aria-selected',String(active));
+  });
+ }
+ function updateLineCount(){
+  const lines=editor.value.split('\n').length;
+  document.getElementById('lineCount').textContent=`${lines} line${lines===1?'':'s'}`;
+ }
+ function saveCode(showMessage=true){
+  code[current]=editor.value;
+  const stored=writeStore('lc-v11-code',code);
+  if(showMessage)setStatus(stored?'Saved in this browser.':'Browser storage is unavailable; your code is still in the editor until you close this page.');
+ }
+ function runCode(){
+  code[current]=editor.value;
+  const safeHtml=code.html;
+  const safeCss=code.css.replace(/<\/style/gi,'<\\/style');
+  const safeJs=code.js.replace(/<\/script/gi,'<\\/script');
+  const documentText=`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${safeCss}</style></head><body>${safeHtml}<script>${safeJs}<\/script></body></html>`;
+  frame.srcdoc=documentText;
+  document.getElementById('previewStatus').textContent='Preview updated · sandboxed browser frame';
+  setStatus('Code executed in the preview. Check the result on the right.');
+  const stored=writeStore('lc-v11-code',code);
+ }
+ document.querySelectorAll('[data-editor-tab]').forEach(tab=>tab.addEventListener('click',()=>{
+  code[current]=editor.value;current=tab.dataset.editorTab;updateEditor();
+ }));
+ editor.addEventListener('input',updateLineCount);
+ document.getElementById('runCodeBtn').addEventListener('click',runCode);
+ document.getElementById('refreshPreviewBtn').addEventListener('click',runCode);
+ document.getElementById('saveCodeBtn').addEventListener('click',()=>saveCode(true));
+ document.getElementById('resetCodeBtn').addEventListener('click',()=>{
+  if(!confirm('Reset all three editor tabs to the Welcome page starter code?'))return;
+  code={...defaults};current='html';writeStore('lc-v11-code',code);updateEditor();runCode();setStatus('Starter code restored.');
+ });
+ document.getElementById('openPreviewBtn').addEventListener('click',()=>{
+  const preview=frame.srcdoc;
+  const blob=new Blob([preview],{type:'text/html'});
+  const url=URL.createObjectURL(blob);
+  window.open(url,'_blank','noopener');
+  window.setTimeout(()=>URL.revokeObjectURL(url),60000);
+ });
+ document.querySelectorAll('[data-starter]').forEach(button=>button.addEventListener('click',()=>{
+  const selected=starters[button.dataset.starter];if(!selected)return;
+  code={...selected};current='html';updateEditor();runCode();
+  setStatus(`${button.textContent.trim()} loaded. Customize it and run your code.`);
+ }));
+ editor.addEventListener('keydown',event=>{
+  if((event.ctrlKey||event.metaKey)&&event.key==='Enter'){event.preventDefault();runCode();}
+  if(event.key==='Tab'){
+   event.preventDefault();const start=editor.selectionStart,end=editor.selectionEnd;
+   editor.setRangeText('  ',start,end,'end');updateLineCount();
+  }
+ });
+ updateEditor();
+ runCode();
+})();
+
+// V11.0 — Persistent learning checklist.
+(()=>{
+ const checks=[...document.querySelectorAll('[data-task]')];
+ if(!checks.length)return;
+ const key='lc-v11-learning-progress';
+ let saved={};try{const raw=localStorage.getItem(key);saved=raw?JSON.parse(raw)||{}:{}}catch(error){saved={}}
+ const render=()=>{
+  checks.forEach(box=>box.checked=Boolean(saved[box.dataset.task]));
+  const done=checks.filter(box=>box.checked).length;
+  const percent=Math.round(done/checks.length*100);
+  document.getElementById('progressPercent').textContent=percent+'%';
+  document.getElementById('progressFill').style.width=percent+'%';
+  document.getElementById('progressText').textContent=`${done} of ${checks.length} milestones completed`;
+ };
+ checks.forEach(box=>box.addEventListener('change',()=>{
+  saved[box.dataset.task]=box.checked;
+  try{localStorage.setItem(key,JSON.stringify(saved));}catch(error){}render();
+ }));
+ render();
+})();
+
 </script>
+<div class="galaxy-toast" id="galaxyToast" role="status" aria-live="polite"></div>
 </body>
 </html>
