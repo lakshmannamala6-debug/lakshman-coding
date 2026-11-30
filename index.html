@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#070b18">
-<meta name="description" content="Lakshman Coding V11 — an interactive coding studio with live HTML, CSS and JavaScript preview, tutorials and learning progress.">
-<title>Lakshman Coding V11.1 | Interactive Coding Studio</title>
+<meta name="description" content="Lakshman Coding V12.2 — an interactive learning and coding platform with live HTML, CSS and JavaScript preview, tutorials and learning progress.">
+<title>Lakshman Coding V12.3 | Responsive Entry Layout Fix</title>
 <style>
 :root{
  --bg:#070b18;--panel:#10182b;--panel2:#0c1324;--text:#eef5ff;
@@ -505,6 +505,300 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 @media(max-width:850px){.studio-shell{grid-template-columns:1fr}.preview-frame{height:360px}.learning-dashboard{grid-template-columns:1fr}}
 @media(max-width:520px){.studio-info{grid-template-columns:1fr}.code-editor{min-height:280px;font-size:12px}.studio-toolbar{align-items:flex-start}.preview-frame{height:320px}}
 
+
+/* V12.0 — Guided learning, quizzes and project milestones */
+.path-layout{display:grid;grid-template-columns:minmax(230px,.72fr) minmax(0,1.5fr);gap:18px}
+.path-list{display:grid;gap:9px;align-content:start}
+.path-choice{width:100%;text-align:left;padding:14px;border:1px solid var(--line);border-radius:13px;background:#101b30;color:#dce9fa;cursor:pointer}
+.path-choice[aria-pressed="true"]{border-color:var(--cyan);background:rgba(0,229,255,.09);box-shadow:inset 3px 0 var(--cyan)}
+.path-choice strong{display:block;font-size:13px}
+.path-choice small{display:block;margin-top:5px;color:var(--muted);font-size:11px}
+.lesson-view,.quiz-card,.project-plan{padding:22px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#111d37,#0a1020);min-width:0}
+.lesson-view h3{font-size:24px;margin:6px 0 10px}
+.lesson-view p,.lesson-view li{color:#c1d0e5;line-height:1.75;font-size:13px}
+.lesson-code{padding:15px;border-radius:12px;background:#070d19;border:1px solid #263650;color:#b8f5ff;overflow:auto;font:12px/1.65 ui-monospace,monospace;white-space:pre-wrap}
+.lesson-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+.lesson-progress{height:7px;border-radius:99px;background:#26344d;overflow:hidden;margin:10px 0}
+.lesson-progress span{display:block;height:100%;width:0;background:var(--grad);transition:width .25s}
+.quiz-question{font-size:16px;font-weight:800;line-height:1.5;margin:10px 0 15px}
+.quiz-options{display:grid;gap:9px}
+.quiz-option{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:11px;color:#d7e5f7;background:#0b1528;cursor:pointer;font-size:13px}
+.quiz-option:has(input:checked){border-color:var(--cyan);background:rgba(0,229,255,.07)}
+.quiz-option input{accent-color:#00e5ff;margin-top:2px}
+.quiz-feedback{min-height:25px;margin-top:13px;color:#9cecff;font-size:12px;line-height:1.6}
+.quiz-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:17px}
+.project-plan{margin-top:18px}
+.project-checks{display:grid;gap:11px;margin-top:15px}
+.project-checks label{display:flex;gap:10px;align-items:flex-start;color:#cbd9eb;font-size:13px;line-height:1.5}
+.project-checks input{accent-color:#00e5ff;margin-top:3px}
+.path-badge{display:inline-flex;padding:5px 9px;border-radius:99px;background:rgba(0,229,255,.1);color:#79efff;font-size:10px;font-weight:900;letter-spacing:.7px}
+@media(max-width:780px){.path-layout{grid-template-columns:1fr}.path-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.path-list{grid-template-columns:1fr}.lesson-view,.quiz-card,.project-plan{padding:16px}}
+
+
+/* V12.1 Android and touch-device entry reliability */
+#intro{isolation:isolate;touch-action:pan-y;overscroll-behavior:contain}
+#intro .entry-content{position:relative;z-index:20;width:min(92vw,760px);max-height:100dvh;overflow-y:auto;overscroll-behavior:contain;padding:clamp(18px,4vh,36px) 18px calc(24px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
+#enterWorld,#skipIntro{position:relative;z-index:30;pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent;min-height:48px;cursor:pointer}
+#enterWorld:disabled,#skipIntro:disabled{opacity:.75}
+#intro .entry-actions{position:relative;z-index:30}
+@media(max-width:700px){
+ #intro .entry-content{width:100%;max-height:100dvh;padding-top:max(18px,env(safe-area-inset-top));padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+ #intro .entry-content h1{font-size:clamp(30px,9vw,48px);letter-spacing:-1.5px}
+ #intro .entry-content>p{font-size:10px;letter-spacing:2px}
+ #enterWorld{min-width:min(78vw,290px);padding:15px 20px;font-size:13px}
+ #skipIntro,#soundToggle{min-height:46px;padding:12px 14px}
+ #intro.launching{pointer-events:none}
+}
+
+
+/* =========================================================
+   LAKSHMAN CODING V12.2 — PREMIUM VISUAL REDESIGN
+   Visual layer only: preserves the existing learning/editor JS.
+   ========================================================= */
+:root{
+ --bg:#080d19!important;--panel:#101a2c!important;--panel2:#0c1525!important;
+ --text:#f3f7ff!important;--muted:#9aabc4!important;--cyan:#63e8f5!important;
+ --violet:#9a8cff!important;--pink:#f08bdc!important;
+ --line:rgba(151,180,220,.15)!important;
+ --grad:linear-gradient(115deg,#63e8f5 0%,#8d8cff 55%,#f08bdc 100%)!important;
+ --radius:20px!important;--shadow:0 22px 65px rgba(0,0,0,.28)!important;
+}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{background:#080d19!important;color:#f3f7ff!important;letter-spacing:.005em}
+.ambient{background:radial-gradient(ellipse at 12% 5%,rgba(99,232,245,.10),transparent 32%),radial-gradient(ellipse at 88% 20%,rgba(141,140,255,.10),transparent 34%),#080d19!important}
+.ambient:after{opacity:.09!important;background-size:68px 68px!important}
+.container{width:min(1200px,calc(100% - 48px))!important}
+header{background:rgba(8,13,25,.86)!important;border-bottom:1px solid rgba(151,180,220,.12)!important;box-shadow:0 8px 30px #0002}
+.nav{height:78px!important}
+.brand{gap:12px!important;letter-spacing:.4px!important}
+.brand-mark{width:44px!important;height:44px!important;border-radius:14px!important;box-shadow:0 8px 28px rgba(99,232,245,.18)!important}
+nav{gap:clamp(12px,1.6vw,23px)!important;font-size:12px!important;color:#b7c5d9!important}
+nav a{padding:9px 0!important}
+.nav-cta,.btn{border-radius:12px!important;padding:12px 18px!important;font-weight:850!important;box-shadow:0 8px 24px rgba(99,232,245,.10)}
+.btn.secondary{background:#111d31!important;border:1px solid var(--line)!important;color:#dce8f8!important}
+.menu-btn{border-radius:12px!important;border:1px solid var(--line)!important;background:#111d31!important;color:#eaf5ff!important}
+.hero{min-height:620px!important;padding-top:86px!important;padding-bottom:90px!important;gap:45px!important}
+.hero h1{font-size:clamp(46px,7vw,82px)!important;line-height:1.02!important;letter-spacing:-3.5px!important}
+.hero p{max-width:570px!important;font-size:16px!important;line-height:1.8!important;color:#aebdd2!important}
+.eyebrow,.kicker{letter-spacing:2.1px!important;font-size:10px!important;font-weight:900!important}
+.quick{gap:12px!important}
+.quick>div{padding:13px 16px!important;border:1px solid var(--line)!important;border-radius:14px!important;background:rgba(17,29,49,.65)!important}
+.hero-art{filter:saturate(.82)!important}
+.section{padding:82px 0!important}
+.section-head{margin-bottom:28px!important;align-items:end!important;gap:24px!important}
+.section-head h2{font-size:clamp(30px,4vw,43px)!important;letter-spacing:-1.5px!important;line-height:1.12!important}
+.section-head p{max-width:510px!important;color:#9aabc4!important;font-size:13px!important;line-height:1.8!important}
+.card,.info-tile,.progress-card,.lesson-view,.quiz-card,.project-plan,.about-panel,.code-window{
+ background:linear-gradient(150deg,rgba(18,30,50,.96),rgba(11,19,33,.98))!important;
+ border:1px solid rgba(151,180,220,.14)!important;border-radius:20px!important;
+ box-shadow:0 14px 38px rgba(0,0,0,.15)!important;
+}
+.card{padding:24px!important;transition:transform .25s,border-color .25s,box-shadow .25s!important}
+.card:hover{transform:translateY(-5px)!important;border-color:rgba(99,232,245,.4)!important;box-shadow:0 20px 45px rgba(0,0,0,.25)!important}
+.course-icon{width:52px!important;height:52px!important;border-radius:16px!important;display:grid!important;place-items:center!important;background:rgba(99,232,245,.09)!important;border:1px solid rgba(99,232,245,.15)!important;font-size:24px!important}
+.card h3,.project-plan h3{font-size:19px!important;letter-spacing:-.3px!important}
+.card p{color:#a7b6cc!important;font-size:13px!important;line-height:1.75!important}
+.level,.pill{border-radius:99px!important;background:rgba(99,232,245,.08)!important;border:1px solid rgba(99,232,245,.13)!important;color:#9cecf4!important}
+.card-link{font-weight:850!important;color:#7ceaf4!important}
+.feature-band{border-radius:20px!important;border:1px solid rgba(151,180,220,.15)!important;background:linear-gradient(110deg,rgba(99,232,245,.10),rgba(141,140,255,.09),rgba(240,139,220,.06))!important;padding:26px!important}
+.studio-shell{gap:16px!important}
+.studio-panel{border-radius:19px!important;border:1px solid rgba(151,180,220,.16)!important;background:#0e1829!important;box-shadow:0 20px 48px rgba(0,0,0,.22)!important}
+.studio-toolbar{background:#111e32!important;border-bottom:1px solid rgba(151,180,220,.12)!important;padding:14px 16px!important}
+.studio-tab,.studio-action{border-radius:10px!important;padding:9px 13px!important;font-size:11px!important;transition:transform .18s,border-color .18s,background .18s!important}
+.studio-tab[aria-selected="true"],.studio-action.primary{background:var(--grad)!important;color:#07101c!important;font-weight:900!important}
+.studio-action:hover,.studio-tab:hover{transform:translateY(-1px)!important;border-color:rgba(99,232,245,.55)!important}
+.editor-label{background:#0b1423!important;color:#aebdd2!important}
+.code-editor{background:#080f1b!important;color:#dbeafe!important;min-height:390px!important;padding:21px!important;font-size:13px!important;line-height:1.75!important}
+.preview-frame{background:#fff!important}
+.studio-status{background:#0b1423!important;color:#8eeaf1!important}
+.studio-info{gap:14px!important}
+.info-tile{padding:19px!important}
+.info-tile strong{font-size:20px!important;letter-spacing:-.4px!important}
+.starter-btn{border-radius:10px!important;padding:9px 13px!important;background:#111d31!important}
+.path-layout{gap:16px!important}
+.path-list{gap:9px!important}
+.path-choice{padding:16px!important;border-radius:14px!important;background:#101b2e!important;border:1px solid rgba(151,180,220,.13)!important;transition:.2s!important}
+.path-choice:hover,.path-choice[aria-pressed="true"]{border-color:rgba(99,232,245,.55)!important;background:rgba(99,232,245,.08)!important}
+.path-choice[aria-pressed="true"]{box-shadow:inset 3px 0 #63e8f5!important}
+.path-choice strong{font-size:13px!important}
+.path-choice small{color:#91a4bf!important}
+.lesson-view,.quiz-card,.project-plan{padding:26px!important}
+.lesson-view h3{font-size:27px!important;letter-spacing:-.8px!important}
+.lesson-view p,.lesson-view li{color:#b2c2d8!important;line-height:1.85!important}
+.lesson-code{border-radius:13px!important;background:#070e19!important;border:1px solid rgba(151,180,220,.13)!important;color:#a6f1f3!important;padding:18px!important}
+.path-badge{background:rgba(99,232,245,.10)!important;color:#8debf2!important;border:1px solid rgba(99,232,245,.14)!important;border-radius:99px!important}
+.quiz-option{border-radius:12px!important;background:#0c1728!important;border:1px solid rgba(151,180,220,.14)!important;padding:14px!important;transition:.18s!important}
+.quiz-option:hover{border-color:rgba(99,232,245,.45)!important}
+.quiz-question{font-size:19px!important;letter-spacing:-.3px!important}
+.project-checks label{padding:10px 12px!important;border-radius:10px!important;background:rgba(255,255,255,.025)!important}
+.project-checks input{width:17px;height:17px}
+.project-visual{border-radius:14px!important;overflow:hidden}
+.about-grid{gap:18px!important}
+.about-panel{padding:30px!important}
+.code-window{overflow:hidden!important}
+.window-top{background:#111e32!important;border-bottom:1px solid var(--line)!important}
+footer{border-top:1px solid var(--line)!important;background:rgba(7,12,23,.55)!important}
+#topBtn{border-radius:13px!important;background:#13213a!important;border:1px solid rgba(99,232,245,.3)!important;box-shadow:0 10px 25px #0005!important}
+.reveal{transition:opacity .65s ease,transform .65s ease!important}
+
+/* Rebuilt entry screen: clean editorial layout rather than crowded VFX stack. */
+#intro{
+ background:radial-gradient(ellipse at 50% 35%,rgba(99,232,245,.12),transparent 35%),radial-gradient(ellipse at 80% 75%,rgba(141,140,255,.12),transparent 40%),#070c18!important;
+}
+#intro:before{opacity:.24!important}
+#intro .entry-content{
+ width:min(900px,94vw)!important;max-height:100dvh!important;overflow-y:auto!important;
+ padding:clamp(20px,5vh,48px) 22px calc(24px + env(safe-area-inset-bottom))!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;
+ text-align:center!important;position:relative!important;z-index:20!important;
+}
+#intro .universe-scene{
+ width:clamp(110px,16vw,160px)!important;height:clamp(110px,16vw,160px)!important;
+ margin:0 auto 14px!important;transform:none!important;opacity:.9!important;
+}
+#intro .universe-label{font-size:8px!important;padding:5px 7px!important}
+#intro .entry-logo{width:72px!important;height:72px!important;margin:0 auto 13px!important;border-radius:22px!important}
+#intro .entry-logo .logo-core{font-size:34px!important}
+#intro .entry-subtitle{font-size:10px!important;letter-spacing:4px!important;color:#91a7c6!important}
+#intro .entry-content h1{font-size:clamp(39px,8vw,72px)!important;line-height:.98!important;letter-spacing:-3px!important;margin:9px 0!important}
+#intro .entry-content>p{font-size:11px!important;letter-spacing:2.5px!important;color:#b3c2d8!important;margin:10px 0 16px!important}
+#intro .entry-languages{display:flex!important;justify-content:center!important;flex-wrap:wrap!important;gap:8px!important;margin:12px 0 20px!important}
+#intro .entry-languages span{border:1px solid rgba(151,180,220,.2)!important;background:rgba(15,27,46,.75)!important;border-radius:99px!important;padding:7px 11px!important;font-size:9px!important;letter-spacing:1px!important}
+#intro .entry-actions{display:flex!important;justify-content:center!important;align-items:center!important;gap:10px!important;flex-wrap:wrap!important;margin:4px 0 14px!important}
+#enterWorld{min-height:52px!important;min-width:235px!important;padding:15px 24px!important;border-radius:13px!important;background:linear-gradient(110deg,#63e8f5,#8d8cff)!important;color:#06101a!important;font-size:12px!important;font-weight:950!important;letter-spacing:1px!important;box-shadow:0 12px 32px rgba(99,232,245,.18)!important}
+#skipIntro,#soundToggle{min-height:48px!important;border-radius:13px!important;padding:12px 16px!important;background:rgba(14,25,43,.85)!important;border:1px solid rgba(151,180,220,.2)!important;color:#c5d3e6!important}
+#intro .entry-progress{width:min(300px,72vw)!important;margin:8px auto 13px!important}
+#intro .entry-status{font-size:9px!important;letter-spacing:1.4px!important;border-radius:99px!important;padding:8px 13px!important;background:rgba(12,24,41,.75)!important}
+#intro .entry-hint,#intro .entry-bootline{font-size:9px!important;letter-spacing:1.4px!important;color:#8296b3!important}
+#intro .entry-shortcut{font-size:8px!important;letter-spacing:1.5px!important;color:#6f829e!important;bottom:max(10px,env(safe-area-inset-bottom))!important}
+#intro.launching .entry-content{animation:launchZoom .6s ease forwards!important}
+@media(max-width:900px){
+ nav{gap:12px!important;font-size:11px!important}
+ .nav-cta{display:none!important}
+ .hero{min-height:auto!important;padding-top:66px!important;padding-bottom:70px!important}
+}
+@media(max-width:700px){
+ .container{width:calc(100% - 30px)!important}
+ .nav{height:68px!important}
+ .brand-mark{width:39px!important;height:39px!important}
+ nav{gap:9px!important}
+ .hero{padding-top:52px!important;padding-bottom:55px!important;gap:30px!important}
+ .hero h1{font-size:clamp(42px,12vw,65px)!important;letter-spacing:-2.5px!important}
+ .hero p{font-size:14px!important}
+ .section{padding:58px 0!important}
+ .section-head{display:block!important;margin-bottom:22px!important}
+ .section-head p{margin-top:12px!important}
+ .studio-shell{grid-template-columns:1fr!important}
+ .code-editor{min-height:280px!important;font-size:12px!important}
+ .preview-frame{height:330px!important}
+ .studio-toolbar{gap:10px!important}
+ .studio-actions{gap:6px!important}
+ .studio-action{padding:8px 10px!important}
+ .studio-info{grid-template-columns:1fr!important}
+ .path-layout{grid-template-columns:1fr!important}
+ .path-list{grid-template-columns:1fr 1fr!important}
+ .lesson-view,.quiz-card,.project-plan{padding:19px!important}
+ #intro .entry-content{width:100%!important;padding-left:17px!important;padding-right:17px!important}
+ #intro .universe-scene{width:100px!important;height:100px!important;margin-bottom:8px!important}
+ #intro .entry-logo{width:62px!important;height:62px!important;margin-bottom:10px!important}
+ #intro .entry-content h1{font-size:clamp(37px,11vw,54px)!important;letter-spacing:-2px!important}
+ #intro .entry-content>p{font-size:9px!important;letter-spacing:1.5px!important}
+ #intro .entry-languages{gap:6px!important;margin:8px 0 14px!important}
+ #intro .entry-languages span{padding:6px 9px!important;font-size:8px!important}
+ #intro .entry-actions{gap:8px!important}
+ #enterWorld{width:min(100%,310px)!important;min-width:0!important}
+ #skipIntro,#soundToggle{min-height:44px!important;padding:10px 12px!important}
+}
+@media(max-width:390px){
+ .path-list{grid-template-columns:1fr!important}
+ .quick{grid-template-columns:1fr!important}
+ #intro .universe-scene{display:none!important}
+ #intro .entry-content{padding-top:28px!important}
+ #intro .entry-logo{width:58px!important;height:58px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+
+/* V12.3 — Entry screen layout correction (desktop + Android) */
+html,body{max-width:100%;overflow-x:hidden!important}
+html:has(#intro),body:has(#intro){overflow:hidden!important;width:100%!important;height:100%!important}
+#intro{
+ position:fixed!important;inset:0!important;width:100%!important;height:100vh!important;height:100dvh!important;
+ overflow:hidden!important;display:grid!important;place-items:center!important;
+ padding:0!important;box-sizing:border-box!important;
+}
+#intro .entry-content{
+ position:relative!important;inset:auto!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ width:min(900px,calc(100vw - 36px))!important;max-width:100%!important;
+ min-height:0!important;max-height:100%!important;height:auto!important;
+ margin:0 auto!important;padding:clamp(18px,4vh,38px) 16px!important;
+ overflow-y:auto!important;overflow-x:hidden!important;box-sizing:border-box!important;
+ text-align:center!important;transform:none;
+}
+#intro .universe-scene{display:none!important}
+#intro .entry-logo{flex:0 0 auto!important;width:82px!important;height:82px!important;margin:0 auto 13px!important}
+#intro .entry-logo .logo-core{font-size:39px!important}
+#intro .entry-subtitle{margin:0 0 3px!important}
+#intro .entry-content h1{
+ display:flex!important;flex-direction:column!important;align-items:center!important;
+ width:100%!important;max-width:100%!important;
+ font-size:clamp(42px,7.3vw,78px)!important;line-height:.98!important;
+ letter-spacing:-2.8px!important;margin:8px 0 12px!important;
+ overflow-wrap:anywhere!important;
+}
+#intro .entry-content h1 span,#intro .entry-content h1 strong{display:block!important}
+#intro .entry-content>p{max-width:100%!important;margin:8px 0 17px!important;font-size:11px!important;letter-spacing:2px!important}
+#intro .entry-languages{
+ display:flex!important;position:relative!important;inset:auto!important;
+ align-items:center!important;justify-content:center!important;flex-wrap:wrap!important;
+ width:100%!important;max-width:620px!important;gap:8px!important;
+ margin:5px auto 20px!important;padding:0!important;
+}
+#intro .entry-languages span{position:static!important;transform:none!important;margin:0!important}
+#intro .entry-actions{
+ display:flex!important;position:relative!important;inset:auto!important;
+ width:100%!important;max-width:600px!important;align-items:center!important;
+ justify-content:center!important;flex-wrap:wrap!important;gap:10px!important;
+ margin:0 auto 15px!important;
+}
+#enterWorld{flex:0 1 290px!important;width:min(100%,290px)!important;min-width:0!important}
+#skipIntro,#soundToggle{flex:0 1 auto!important}
+#intro .entry-progress{width:min(330px,76vw)!important;margin:9px auto 14px!important}
+#intro .entry-status{margin:0 auto 9px!important}
+#intro .entry-hint,#intro .entry-bootline{max-width:100%!important;text-align:center!important;overflow-wrap:anywhere!important}
+#intro .entry-shortcut{position:absolute!important;left:10px!important;right:10px!important;bottom:max(8px,env(safe-area-inset-bottom))!important;white-space:normal!important;text-align:center!important}
+@media(max-height:700px){
+ #intro .entry-content{justify-content:flex-start!important;padding-top:12px!important;padding-bottom:38px!important}
+ #intro .entry-logo{width:56px!important;height:56px!important;margin-bottom:6px!important}
+ #intro .entry-logo .logo-core{font-size:28px!important}
+ #intro .entry-content h1{font-size:clamp(34px,6vw,54px)!important;margin:5px 0 7px!important}
+ #intro .entry-content>p{margin:5px 0 9px!important}
+ #intro .entry-languages{margin:3px auto 10px!important}
+ #intro .entry-actions{gap:7px!important;margin-bottom:8px!important}
+ #intro .entry-progress{margin:4px auto 8px!important}
+}
+@media(max-width:700px){
+ #intro .entry-content{width:100%!important;padding:calc(14px + env(safe-area-inset-top)) 15px calc(42px + env(safe-area-inset-bottom))!important}
+ #intro .entry-logo{width:65px!important;height:65px!important;margin-bottom:9px!important}
+ #intro .entry-logo .logo-core{font-size:31px!important}
+ #intro .entry-content h1{font-size:clamp(38px,10.5vw,58px)!important;letter-spacing:-1.8px!important}
+ #intro .entry-content>p{font-size:9px!important;letter-spacing:1.3px!important}
+ #intro .entry-languages{gap:6px!important;margin:6px auto 15px!important}
+ #intro .entry-languages span{font-size:8px!important;padding:6px 9px!important}
+ #intro .entry-actions{max-width:360px!important}
+ #enterWorld{flex-basis:100%!important;width:100%!important;max-width:320px!important}
+ #skipIntro,#soundToggle{min-height:44px!important;padding:10px 13px!important}
+}
+@media(max-width:380px){
+ #intro .entry-content h1{font-size:36px!important}
+ #intro .entry-languages{gap:5px!important}
+ #intro .entry-languages span{padding:5px 7px!important}
+}
+
 </style>
 </head>
 <body>
@@ -555,7 +849,8 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
   <nav id="nav">
    <a href="#home" class="active">Home</a>
    <a href="#studio">Studio</a>
-   <a href="#learn">Learn</a>
+   <a href="#learn">Courses</a>
+   <a href="#learning-path">Learning Path</a>
    <a href="#progress">Progress</a>
    <a href="#projects">Projects</a>
    <a href="#about">About</a>
@@ -596,7 +891,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 <section class="section" id="studio">
  <div class="container">
   <div class="section-head reveal">
-   <div><div class="kicker">V11.0 · Build something real</div><h2>Interactive coding studio</h2></div>
+   <div><div class="kicker">V12.0 · Build something real</div><h2>Interactive coding studio</h2></div>
    <p>Write HTML, CSS and JavaScript in the editor, run your project, and inspect the live result. Your work is saved in this browser.</p>
   </div>
   <div class="studio-shell reveal">
@@ -778,6 +1073,95 @@ echo greet($name);
  </div>
 </section>
 
+
+<section class="section" id="learning-path">
+ <div class="container">
+  <div class="section-head reveal">
+   <div><div class="kicker">V12.0 · Learn step by step</div><h2>Your guided learning path</h2></div>
+   <p>Choose a lesson, study the key idea, then mark it complete. Your lesson progress is saved in this browser.</p>
+  </div>
+  <div class="path-layout reveal">
+   <div>
+    <div class="path-list" id="lessonList" aria-label="Lessons">
+     <button class="path-choice" type="button" data-lesson="html" aria-pressed="true"><strong>01 · HTML foundations</strong><small>Structure a web page</small></button>
+     <button class="path-choice" type="button" data-lesson="css" aria-pressed="false"><strong>02 · CSS styling</strong><small>Style and layout</small></button>
+     <button class="path-choice" type="button" data-lesson="js" aria-pressed="false"><strong>03 · JavaScript basics</strong><small>Add interaction</small></button>
+     <button class="path-choice" type="button" data-lesson="python" aria-pressed="false"><strong>04 · Python basics</strong><small>Variables and output</small></button>
+     <button class="path-choice" type="button" data-lesson="php" aria-pressed="false"><strong>05 · PHP introduction</strong><small>Server-side foundations</small></button>
+    </div>
+    <div class="lesson-view" style="margin-top:15px">
+     <div class="path-badge">COURSE PROGRESS</div>
+     <h3><span id="lessonDone">0</span> / 5 lessons</h3>
+     <div class="lesson-progress"><span id="lessonProgressBar"></span></div>
+     <p id="lessonProgressText" style="margin:0">Complete lessons to build your learning streak.</p>
+    </div>
+   </div>
+   <article class="lesson-view" aria-live="polite">
+    <div class="path-badge" id="lessonCategory">WEB DEVELOPMENT · BEGINNER</div>
+    <h3 id="lessonTitle">HTML foundations</h3>
+    <p id="lessonIntro">HTML describes the structure and meaning of content on a web page.</p>
+    <h4 style="margin:18px 0 8px">Key idea</h4>
+    <p id="lessonBody">An HTML document uses elements such as headings, paragraphs and links to organize information.</p>
+    <pre class="lesson-code" id="lessonExample"> &lt;h1&gt;Hello, world!&lt;/h1&gt;
+&lt;p&gt;This is my first page.&lt;/p&gt;</pre>
+    <div class="lesson-actions">
+     <button class="studio-action primary" type="button" id="completeLessonBtn">Mark lesson complete ✓</button>
+     <button class="studio-action" type="button" id="sendLessonToStudio">Try in coding studio ↗</button>
+    </div>
+    <p id="lessonState" style="margin:12px 0 0;color:var(--muted);font-size:11px">Lesson not completed yet.</p>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="quiz">
+ <div class="container">
+  <div class="section-head reveal">
+   <div><div class="kicker">Check your understanding</div><h2>Quick coding quiz</h2></div>
+   <p>Answer five beginner questions across HTML, CSS, JavaScript, Python and PHP. Submit to see your score and explanations.</p>
+  </div>
+  <div class="quiz-card reveal">
+   <div class="path-badge">BEGINNER · 5 QUESTIONS</div>
+   <div class="quiz-question" id="quizQuestion">Question 1</div>
+   <div class="quiz-options" id="quizOptions"></div>
+   <div class="quiz-feedback" id="quizFeedback" aria-live="polite">Choose one answer, then submit.</div>
+   <div class="quiz-footer">
+    <span id="quizCounter" style="font-size:11px;color:var(--muted)">Question 1 of 5</span>
+    <div class="studio-actions">
+     <button class="studio-action" type="button" id="quizRestart">Restart</button>
+     <button class="studio-action primary" type="button" id="quizSubmit">Submit answer</button>
+     <button class="studio-action" type="button" id="quizNext" hidden>Next question →</button>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="project-plan">
+ <div class="container">
+  <div class="section-head reveal">
+   <div><div class="kicker">Turn lessons into practice</div><h2>Project builder checklist</h2></div>
+   <p>Plan a small responsive portfolio. Tick each task as you build it and track your project completion.</p>
+  </div>
+  <div class="project-plan reveal">
+   <div class="row" style="justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+    <div><div class="path-badge">PROJECT 01 · WEB</div><h3 style="margin:9px 0 3px">Personal portfolio website</h3><p style="margin:0;color:var(--muted);font-size:12px">HTML · CSS · JavaScript</p></div>
+    <div style="text-align:right"><strong id="projectPercent" style="font-size:25px">0%</strong><div style="font-size:10px;color:var(--muted)">COMPLETED</div></div>
+   </div>
+   <div class="lesson-progress"><span id="projectProgressBar"></span></div>
+   <div class="project-checks" id="projectChecklist">
+    <label><input type="checkbox" data-project-task="structure"> Create the page structure with header, about, projects and contact sections</label>
+    <label><input type="checkbox" data-project-task="styles"> Add colors, typography, spacing and responsive CSS</label>
+    <label><input type="checkbox" data-project-task="navigation"> Make navigation links work on desktop and mobile</label>
+    <label><input type="checkbox" data-project-task="interaction"> Add one JavaScript interaction, such as a theme toggle</label>
+    <label><input type="checkbox" data-project-task="test"> Test the layout at mobile and desktop sizes</label>
+    <label><input type="checkbox" data-project-task="publish"> Review the code and publish the finished project</label>
+   </div>
+   <div class="lesson-actions"><button class="studio-action" type="button" id="resetProjectChecklist">Reset project checklist</button><a class="studio-action primary" href="#studio" style="text-decoration:none">Build in coding studio ↗</a></div>
+  </div>
+ </div>
+</section>
+
 <section class="section" id="projects">
  <div class="container">
   <div class="section-head reveal">
@@ -872,16 +1256,18 @@ console.log("Code your world.");</code></pre>
 <script>
 const intro=document.getElementById('intro');
 const enterWorld=document.getElementById('enterWorld');
+const skipIntro=document.getElementById('skipIntro');
 let hasEntered=false;
-function enterCodingWorld(){
+function enterCodingWorld(event){
+  if(event && event.cancelable) event.preventDefault();
   if(hasEntered || !intro || !intro.isConnected) return;
   hasEntered=true;
-  if(enterWorld) enterWorld.disabled=true;
-  const skipButton=document.getElementById('skipIntro');
-  if(skipButton) skipButton.disabled=true;
 
+  // Give immediate visual feedback so a tap is never mistaken for a dead button.
+  if(enterWorld){enterWorld.disabled=true;enterWorld.setAttribute('aria-busy','true');}
+  if(skipIntro)skipIntro.disabled=true;
   const bootline=document.getElementById('entryBootline');
-  if(bootline) bootline.textContent='PORTAL OPENING · WELCOME TO LAKSHMAN CODING';
+  if(bootline)bootline.textContent='PORTAL OPENING · WELCOME TO LAKSHMAN CODING';
 
   intro.classList.add('launching');
   document.body.classList.add('site-entered');
@@ -889,19 +1275,44 @@ function enterCodingWorld(){
   const finishEntry=()=>{
     intro.classList.add('hide');
     window.setTimeout(()=>{
-      if(intro.isConnected) intro.remove();
+      if(intro && intro.isConnected)intro.remove();
       document.body.classList.remove('site-entered');
-    },1100);
+    },window.matchMedia && window.matchMedia('(max-width: 700px)').matches?120:1100);
   };
 
-  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  window.setTimeout(finishEntry,reduced?0:520);
+  let reduced=false;
+  try{reduced=!!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);}catch(e){}
+  // Shorter transition on phones; always remove the overlay even if animations are unsupported.
+  window.setTimeout(finishEntry,reduced?0:(window.matchMedia && window.matchMedia('(max-width: 700px)').matches?120:520));
 }
-enterWorld.addEventListener('click',enterCodingWorld);
-const skipIntro=document.getElementById('skipIntro');
-if(skipIntro)skipIntro.addEventListener('click',enterCodingWorld);
+window.enterCodingWorld=enterCodingWorld;
+
+// Native click supports mouse, keyboard, Android tap and assistive technology.
+if(enterWorld){
+  enterWorld.addEventListener('click',enterCodingWorld);
+  // Pointer fallback for mobile browsers where an overlay/gesture can suppress click.
+  enterWorld.addEventListener('pointerup',event=>{
+    if(event.pointerType==='touch')enterCodingWorld(event);
+  },{passive:false});
+  enterWorld.addEventListener('touchend',event=>{
+    if(!window.PointerEvent)enterCodingWorld(event);
+  },{passive:false});
+}
+if(skipIntro){
+  skipIntro.addEventListener('click',enterCodingWorld);
+  skipIntro.addEventListener('pointerup',event=>{
+    if(event.pointerType==='touch')enterCodingWorld(event);
+  },{passive:false});
+  skipIntro.addEventListener('touchend',event=>{
+    if(!window.PointerEvent)enterCodingWorld(event);
+  },{passive:false});
+}
 document.addEventListener('keydown',event=>{
-  if((event.key==='Enter'||event.key==='Escape') && intro && !hasEntered) enterCodingWorld();
+  if((event.key==='Enter'||event.key==='Escape') && intro && !hasEntered){
+    // Do not hijack Enter while the user is focused on another interactive element.
+    if(event.target && /^(INPUT|TEXTAREA|SELECT|BUTTON|A)$/.test(event.target.tagName))return;
+    enterCodingWorld(event);
+  }
 });
 
 
@@ -1316,6 +1727,143 @@ button.addEventListener('click',()=>{
   saved[box.dataset.task]=box.checked;
   try{localStorage.setItem(key,JSON.stringify(saved));}catch(error){}render();
  }));
+ render();
+})();
+
+
+
+// V12.0 — Lesson navigation and locally saved completion.
+(()=>{
+ const lessons={
+  html:{title:'HTML foundations',category:'WEB DEVELOPMENT · BEGINNER',intro:'HTML describes the structure and meaning of content on a web page.',body:'Elements are written with tags. Headings describe titles, paragraphs hold text, and links connect pages. Use semantic elements to give content a meaningful structure.',example:'<h1>Welcome to my website</h1>\n<p>This is my first page.</p>\n<a href="about.html">About me</a>',editor:'html'},
+  css:{title:'CSS styling',category:'WEB DESIGN · BEGINNER',intro:'CSS controls how HTML content looks and how it is arranged on screen.',body:'A CSS rule contains a selector and declarations. Properties such as color, padding, display and gap help create clear, responsive layouts.',example:'h1 {\n  color: #00e5ff;\n  font-size: 2rem;\n}\n.card {\n  padding: 1rem;\n  border-radius: 12px;\n}',editor:'css'},
+  js:{title:'JavaScript basics',category:'PROGRAMMING · BEGINNER',intro:'JavaScript adds behavior and interaction to web pages.',body:'Use const or let to declare variables, functions to organize reusable logic, and event listeners to respond to user actions.',example:'const button = document.querySelector("button");\nbutton.addEventListener("click", () => {\n  alert("Hello, coder!");\n});',editor:'js'},
+  python:{title:'Python basics',category:'PROGRAMMING · BEGINNER',intro:'Python is a general-purpose programming language with readable syntax.',body:'A variable stores a value. The print() function displays information. Indentation is significant in Python blocks.',example:'name = "Coder"\nscore = 100\nprint("Hello", name)\nprint("Score:", score)',editor:null},
+  php:{title:'PHP introduction',category:'BACKEND DEVELOPMENT · BEGINNER',intro:'PHP is a server-side scripting language commonly used to build dynamic web pages.',body:'PHP code is placed inside PHP tags and executed by a PHP-enabled server. Variables begin with a dollar sign, and echo outputs content.',example:'<?php\n$name = "Coder";\necho "Hello, " . $name;\n?>',editor:null}
+ };
+ const lessonButtons=[...document.querySelectorAll('[data-lesson]')];
+ if(lessonButtons.length){
+  const storeKey='lc-v12-lessons';
+  let completed={};try{completed=JSON.parse(localStorage.getItem(storeKey)||'{}')||{}}catch(e){}
+  let current='html';
+  const get=id=>document.getElementById(id);
+  function renderProgress(){
+   const done=Object.values(completed).filter(Boolean).length;
+   get('lessonDone').textContent=done;
+   get('lessonProgressBar').style.width=(done/5*100)+'%';
+   get('lessonProgressText').textContent=done===5?'All learning path lessons completed. Excellent work!':`${5-done} lessons remaining in this learning path.`;
+  }
+  function showLesson(id){
+   current=id;const item=lessons[id];if(!item)return;
+   get('lessonTitle').textContent=item.title;
+   get('lessonCategory').textContent=item.category;
+   get('lessonIntro').textContent=item.intro;
+   get('lessonBody').textContent=item.body;
+   get('lessonExample').textContent=item.example;
+   get('lessonState').textContent=completed[id]?'✓ You completed this lesson. You can revisit it any time.':'Lesson not completed yet.';
+   get('completeLessonBtn').textContent=completed[id]?'Completed ✓':'Mark lesson complete ✓';
+   lessonButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lesson===id)));
+  }
+  lessonButtons.forEach(b=>b.addEventListener('click',()=>showLesson(b.dataset.lesson)));
+  get('completeLessonBtn').addEventListener('click',()=>{
+   completed[current]=true;
+   try{localStorage.setItem(storeKey,JSON.stringify(completed))}catch(e){}
+   showLesson(current);renderProgress();
+  });
+  get('sendLessonToStudio').addEventListener('click',()=>{
+   if(!lessons[current].editor){get('lessonState').textContent='This lesson is conceptual here. Use a local Python or PHP runtime to execute its example.';return;}
+   const tab=document.querySelector(`[data-editor-tab="${lessons[current].editor}"]`);
+   if(tab)tab.click();
+   const editor=get('codeEditor');
+   if(editor){
+    if(current==='html')editor.value=lessons[current].example;
+    else if(current==='css')editor.value=lessons[current].example;
+    else editor.value=lessons[current].example;
+    editor.dispatchEvent(new Event('input',{bubbles:true}));
+   }
+   location.hash='studio';
+   get('lessonState').textContent='Example copied into the matching studio tab. Press Run code to test it.';
+  });
+  showLesson(current);renderProgress();
+ }
+})();
+
+// V12.0 — A small quiz with explanations and score.
+(()=>{
+ const questions=[
+  {q:'Which HTML element represents the main page heading?',o:['<head>','<h1>','<title>','<meta>'],a:1,e:'The h1 element represents the most important heading in the page content.'},
+  {q:'Which CSS property changes the text color?',o:['font-style','background','color','text-align'],a:2,e:'The color property sets the foreground color of text.'},
+  {q:'Which keyword declares a block-scoped variable that can be reassigned?',o:['const','let','static','echo'],a:1,e:'let declares a block-scoped variable that can be reassigned.'},
+  {q:'Which Python function displays output?',o:['show()','echo()','print()','writeLine()'],a:2,e:'Python uses print() to display output.'},
+  {q:'Which symbol begins a PHP variable name?',o:['#','@','$','%'],a:2,e:'PHP variable names begin with the dollar sign ($).'}
+ ];
+ const root=document.getElementById('quizOptions');if(!root)return;
+ let index=0,score=0,answered=false,finished=false;
+ const el=id=>document.getElementById(id);
+ function render(){
+  const item=questions[index];answered=false;
+  el('quizQuestion').textContent=item.q;
+  el('quizCounter').textContent=`Question ${index+1} of ${questions.length}`;
+  el('quizFeedback').textContent='Choose one answer, then submit.';
+  root.innerHTML='';
+  item.o.forEach((option,i)=>{
+   const label=document.createElement('label');label.className='quiz-option';
+   const input=document.createElement('input');input.type='radio';input.name='lc-v12-answer';input.value=String(i);
+   const text=document.createElement('span');text.textContent=option;
+   label.append(input,text);root.append(label);
+  });
+  el('quizSubmit').hidden=false;el('quizNext').hidden=true;
+  el('quizSubmit').disabled=false;
+ }
+ el('quizSubmit').addEventListener('click',()=>{
+  if(answered||finished)return;
+  const selected=root.querySelector('input:checked');
+  if(!selected){el('quizFeedback').textContent='Please select an answer before submitting.';return;}
+  answered=true;const item=questions[index];const correct=Number(selected.value)===item.a;
+  if(correct)score++;
+  root.querySelectorAll('input').forEach((input,i)=>{input.disabled=true;if(i===item.a)input.parentElement.style.borderColor='#22c55e';else if(i===Number(selected.value))input.parentElement.style.borderColor='#f97316';});
+  el('quizFeedback').textContent=(correct?'Correct! ':'Not quite. ')+item.e;
+  el('quizSubmit').hidden=true;el('quizNext').hidden=false;
+  el('quizNext').textContent=index===questions.length-1?'See my result':'Next question →';
+ });
+ el('quizNext').addEventListener('click',()=>{
+  if(!answered)return;
+  if(index<questions.length-1){index++;render();return;}
+  finished=true;
+  el('quizQuestion').textContent=`Quiz complete — ${score} / ${questions.length}`;
+  el('quizCounter').textContent='Your result';
+  root.innerHTML='';
+  el('quizFeedback').textContent=score===5?'Perfect score! You have a strong start.':score>=3?'Good effort. Review the explanations and try again.':'Keep practicing. Revisit the lessons, then retry the quiz.';
+  el('quizNext').hidden=true;el('quizSubmit').hidden=true;
+  const restart=document.createElement('button');restart.type='button';restart.className='studio-action primary';restart.textContent='Try again';
+  restart.addEventListener('click',reset);root.append(restart);
+ });
+ function reset(){index=0;score=0;answered=false;finished=false;render();}
+ el('quizRestart').addEventListener('click',reset);
+ render();
+})();
+
+// V12.0 — Project checklist persistence.
+(()=>{
+ const boxes=[...document.querySelectorAll('[data-project-task]')];if(!boxes.length)return;
+ const key='lc-v12-project-portfolio';
+ let state={};try{state=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch(e){}
+ const render=()=>{
+  boxes.forEach(box=>box.checked=Boolean(state[box.dataset.projectTask]));
+  const count=boxes.filter(box=>box.checked).length;
+  const percent=Math.round(count/boxes.length*100);
+  document.getElementById('projectPercent').textContent=percent+'%';
+  document.getElementById('projectProgressBar').style.width=percent+'%';
+ };
+ boxes.forEach(box=>box.addEventListener('change',()=>{
+  state[box.dataset.projectTask]=box.checked;
+  try{localStorage.setItem(key,JSON.stringify(state))}catch(e){}
+  render();
+ }));
+ document.getElementById('resetProjectChecklist').addEventListener('click',()=>{
+  if(!confirm('Reset all portfolio project milestones?'))return;
+  state={};try{localStorage.removeItem(key)}catch(e){}render();
+ });
  render();
 })();
 
